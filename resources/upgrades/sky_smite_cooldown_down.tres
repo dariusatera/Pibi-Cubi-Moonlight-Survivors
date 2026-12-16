@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" uid="uid://dhh731whndgrp" path="res://scripts/upgrade_data.gd" id="1_smitcd"]
+
+[resource]
+script = ExtResource("1_smitcd")
+id = "sky_smite_cooldown_down"
+display_name = "Sky Smite 15% Lebih Cepat"
+description = "Meteor dijatuhkan 15% lebih sering."
+target_skill_id = "sky_smite"
+stat_name = &"cooldown"
+value = 0.85
+max_stacks = 2

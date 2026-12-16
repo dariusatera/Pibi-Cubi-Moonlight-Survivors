@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://ltyaxkt6botc"]
+
+[ext_resource type="Script" uid="uid://doj6g5gj54281" path="res://scripts/skills/beam_plasma.gd" id="1_qfoqh"]
+[ext_resource type="Shader" uid="uid://cdsjb4jluvf36" path="res://shaders/plasma_beam.gdshader" id="2_beam_shader"]
+[ext_resource type="Shader" uid="uid://q33qln0e2kg7" path="res://shaders/glow_orb.gdshader" id="3_orb_shader"]
+[ext_resource type="Shader" uid="uid://bpqgjfsylw7q2" path="res://shaders/impact_splat.gdshader" id="4_impact_shader"]
+[ext_resource type="Shader" uid="uid://cvwlugyuio1y8" path="res://shaders/charge_ring.gdshader" id="5_ring_shader"]
+[ext_resource type="AudioStream" uid="uid://t1xndjaji6o1" path="res://assets/audio/voice/voice_charge_loop.wav" id="10_tuykp"]
+[ext_resource type="AudioStream" uid="uid://bhs8tjluqyk1t" path="res://assets/audio/voice/voice_fire.wav" id="11_2dcgn"]
+[ext_resource type="AudioStream" uid="uid://dtqfishvrxsn" path="res://assets/audio/sfx/beam_blast.ogg" id="a_blast"]
+[ext_resource type="AudioStream" uid="uid://byjnd24v6o0wh" path="res://assets/audio/sfx/charge_engine.ogg" id="a_charge"]
+[ext_resource type="AudioStream" uid="uid://mg7sd4kho881" path="res://assets/audio/sfx/beam_hum.ogg" id="a_hum"]
+[ext_resource type="AudioStream" uid="uid://c6m43yjdrm1t7" path="res://assets/audio/sfx/impact_explosion.ogg" id="a_impact"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_beam"]
+shader = ExtResource("2_beam_shader")
+shader_parameter/intensity = 0.0
+shader_parameter/core_width = 0.102
+shader_parameter/glow_strength = 0.85
+shader_parameter/impact = 0.0
+shader_parameter/beam_tint = Color(1, 0.82, 0.25, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_beam"]
+size = Vector2(900, 160)
+
+[sub_resource type="Gradient" id="Gradient_spark"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.8, 0.3, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture_spark"]
+gradient = SubResource("Gradient_spark")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_orb"]
+shader = ExtResource("3_orb_shader")
+shader_parameter/intensity = 0.0
+shader_parameter/glow_color = Color(1, 0.8, 0.25, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_orb"]
+size = Vector2(96, 96)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ring"]
+shader = ExtResource("5_ring_shader")
+shader_parameter/intensity = 0.0
+shader_parameter/beam_tint = Color(1, 0.82, 0.25, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_ring"]
+size = Vector2(128, 128)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_impact"]
+shader = ExtResource("4_impact_shader")
+shader_parameter/intensity = 0.0
+shader_parameter/seed = 0.37
+shader_parameter/beam_tint = Color(1, 0.82, 0.25, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_impact"]
+size = Vector2(168, 168)
+
+[node name="Beam" type="Node2D" unique_id=1870089228]
+visible = false
+script = ExtResource("1_qfoqh")
+
+[node name="ChargeSfx" type="AudioStreamPlayer" parent="." unique_id=81894689]
+stream = ExtResource("a_charge")
+volume_db = -10.0
+
+[node name="BeamBlastSfx" type="AudioStreamPlayer" parent="." unique_id=886980386]
+stream = ExtResource("a_blast")
+volume_db = -7.0
+
+[node name="BeamHumSfx" type="AudioStreamPlayer" parent="." unique_id=1091689403]
+stream = ExtResource("a_hum")
+volume_db = -8.0
+
+[node name="ImpactSfx" type="AudioStreamPlayer" parent="." unique_id=222349298]
+stream = ExtResource("a_impact")
+volume_db = -6.0
+
+[node name="Mesh" type="MeshInstance2D" parent="." unique_id=845256315]
+material = SubResource("ShaderMaterial_beam")
+position = Vector2(450, 0)
+mesh = SubResource("QuadMesh_beam")
+
+[node name="Sparks" type="CPUParticles2D" parent="." unique_id=1347030783]
+position = Vector2(900, 0)
+emitting = false
+amount = 44
+texture = SubResource("GradientTexture_spark")
+lifetime = 0.45
+direction = Vector2(-1, 0)
+spread = 55.0
+gravity = Vector2(0, 420)
+initial_velocity_min = 90.0
+initial_velocity_max = 300.0
+scale_amount_min = 0.14
+scale_amount_max = 0.3
+color = Color(1, 0.85, 0.4, 1)
+
+[node name="ChargeOrb" type="MeshInstance2D" parent="." unique_id=492036672]
+material = SubResource("ShaderMaterial_orb")
+position = Vector2(26, 0)
+mesh = SubResource("QuadMesh_orb")
+
+[node name="ChargeRing" type="MeshInstance2D" parent="." unique_id=2010774716]
+material = SubResource("ShaderMaterial_ring")
+position = Vector2(26, 0)
+mesh = SubResource("QuadMesh_ring")
+
+[node name="ChargeSparks" type="CPUParticles2D" parent="." unique_id=851246034]
+position = Vector2(26, 0)
+emitting = false
+amount = 18
+texture = SubResource("GradientTexture_spark")
+lifetime = 0.6
+direction = Vector2(0, -1)
+spread = 70.0
+gravity = Vector2(0, -40)
+initial_velocity_min = 25.0
+initial_velocity_max = 80.0
+scale_amount_min = 0.05
+scale_amount_max = 0.14
+color = Color(1, 0.85, 0.4, 1)
+
+[node name="ImpactSplat" type="MeshInstance2D" parent="." unique_id=1088829113]
+material = SubResource("ShaderMaterial_impact")
+position = Vector2(900, 0)
+mesh = SubResource("QuadMesh_impact")
+
+[node name="VoiceCharge" type="AudioStreamPlayer" parent="." unique_id=724120359]
+stream = ExtResource("10_tuykp")
+volume_db = -5.0
+
+[node name="VoiceFire" type="AudioStreamPlayer" parent="." unique_id=892733979]
+stream = ExtResource("11_2dcgn")
+volume_db = -5.0

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" uid="uid://dhh731whndgrp" path="res://scripts/upgrade_data.gd" id="1dronesnip"]
+
+[resource]
+script = ExtResource("1dronesnip")
+id = "drone_sniper_up"
+display_name = "Sniper Drone"
+description = "Satu drone, damage +35%. Eksklusif dengan Twin Drone."
+target_skill_id = "chibi_drone"
+stat_name = &"damage"
+value = 1.35
+max_stacks = 1
+draft_group = &"drone_doctrine"

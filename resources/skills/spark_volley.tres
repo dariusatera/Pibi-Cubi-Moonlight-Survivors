@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://egaq1dbg6w2c"]
+
+[ext_resource type="Script" uid="uid://htf260mmdv2e" path="res://scripts/skills/skill_data.gd" id="1_c1jci"]
+
+[resource]
+script = ExtResource("1_c1jci")
+trigger_mode = 1
+id = "spark_volley"
+skill_name = "Spark Volley"
+description = "Skill otomatis (AUTO_COOLDOWN, eksklusif draft): kipas peluru ke musuh terdekat. base_damage per peluru; jumlah peluru 3->7 seiring level."
+cooldown = 0.9
+base_damage = 6.0
+tags = Array[String](["Projectile"])

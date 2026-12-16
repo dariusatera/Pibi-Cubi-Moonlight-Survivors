@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" uid="uid://dhh731whndgrp" path="res://scripts/upgrade_data.gd" id="1_aim"]
+
+[resource]
+script = ExtResource("1_aim")
+id = "beam_auto_aim"
+display_name = "Beam Auto-Aim"
+description = "Setiap lapis beam auto-aim ke musuh berbeda dalam jangkauan: beam utama ke terdekat, echo paralel ke musuh berikutnya. Kekurangan musuh, lapis sisanya fokus ke target utama."
+target_skill_id = "beam_plasma"
+stat_name = &"auto_aim"
+operation = 1
+value = 1.0
+max_stacks = 1

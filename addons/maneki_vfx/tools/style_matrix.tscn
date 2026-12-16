@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://gj76ax4uoj6w"]
+
+[ext_resource type="Script" uid="uid://cwqx5cqlnxcre" path="res://addons/maneki_vfx/tools/style_matrix.gd" id="1"]
+
+[node name="StyleMatrix" type="Node" unique_id=597336015]
+script = ExtResource("1")

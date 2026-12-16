@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://bws6m5ja8m8xp"]
+
+[ext_resource type="Script" uid="uid://dhh731whndgrp" path="res://scripts/upgrade_data.gd" id="1_lcw1v"]
+
+[resource]
+script = ExtResource("1_lcw1v")
+id = "nova_cooldown_down"
+display_name = "Nova Burst -20% Cooldown"
+description = "Cooldown Nova Burst berkurang 20%."
+target_skill_id = "nova_burst"
+stat_name = &"cooldown"
+value = 0.8
+max_stacks = 2

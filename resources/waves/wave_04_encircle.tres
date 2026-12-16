@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WaveEntry" format=3 uid="uid://bg38w888x8xal"]
+
+[ext_resource type="PackedScene" uid="uid://vkove2pp1a1" path="res://scenes/enemy.tscn" id="1_3qw8q"]
+[ext_resource type="Script" uid="uid://cuhkbi5b8oal" path="res://scripts/wave_entry.gd" id="2_rpno1"]
+
+[resource]
+script = ExtResource("2_rpno1")
+start_time = 95.0
+end_time = 130.0
+enemy_scene = ExtResource("1_3qw8q")
+spawn_interval = 60.0
+batch_count = 16
+pattern = 2

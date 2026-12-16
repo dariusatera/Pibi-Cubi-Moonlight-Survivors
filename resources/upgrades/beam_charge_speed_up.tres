@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://cus4aib24vq0q"]
+
+[ext_resource type="Script" uid="uid://dhh731whndgrp" path="res://scripts/upgrade_data.gd" id="1_pnirq"]
+
+[resource]
+script = ExtResource("1_pnirq")
+id = "beam_charge_speed_up"
+display_name = "Charge Beam +15% Lebih Cepat"
+description = "Waktu charging Beam Plasma 15% lebih cepat."
+target_skill_id = "beam_plasma"
+stat_name = &"charge_speed"
+value = 1.15
+max_stacks = 3

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://dqu26fbiltjk4"]
+
+[ext_resource type="Script" uid="uid://dhh731whndgrp" path="res://scripts/upgrade_data.gd" id="1_si7q0"]
+
+[resource]
+script = ExtResource("1_si7q0")
+id = "beam_color_magenta"
+display_name = "Beam Magenta"
+description = "+20% damage mentah. Semua beam berubah warna MAGENTA. Eksklusif: hanya 1 kartu warna per run."
+target_skill_id = "beam_plasma"
+stat_name = &"damage"
+value = 1.2
+draft_group = &"beam_color"
+beam_color = Color(1, 0.3, 0.85, 1)

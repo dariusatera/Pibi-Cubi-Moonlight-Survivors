@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" uid="uid://dhh731whndgrp" path="res://scripts/upgrade_data.gd" id="1skytwin"]
+
+[resource]
+script = ExtResource("1skytwin")
+id = "sky_twin_up"
+display_name = "Twin Meteor"
+description = "Meteor kedua menyusul 0,25 dtk kemudian di titik yang sama dengan 70% damage."
+target_skill_id = "sky_smite"
+stat_name = &"meteor_count"
+operation = 1
+value = 1.0
+max_stacks = 1

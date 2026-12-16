@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://c6mk8olyq5vua"]
+
+[ext_resource type="Script" uid="uid://htf260mmdv2e" path="res://scripts/skills/skill_data.gd" id="1_d4fgs"]
+
+[resource]
+script = ExtResource("1_d4fgs")
+trigger_mode = 1
+id = "photon_boomerang"
+skill_name = "Photon Boomerang"
+description = "Skill otomatis (AUTO_COOLDOWN, eksklusif draft): cakram piercing ke musuh terdekat lalu kembali ke player. base_damage per kena."
+cooldown = 2.4
+base_damage = 8.0
+tags = Array[String](["Projectile", "Pierce"])

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" uid="uid://dhh731whndgrp" path="res://scripts/upgrade_data.gd" id="1dashkb"]
+
+[resource]
+script = ExtResource("1dashkb")
+id = "dash_knockback_up"
+display_name = "Dash Shockwave +25% Knockback"
+description = "Hentakan akhir dash 25% lebih kuat mendorong musuh."
+target_skill_id = "dash_shockwave"
+stat_name = &"knockback"
+value = 1.25
+max_stacks = 3

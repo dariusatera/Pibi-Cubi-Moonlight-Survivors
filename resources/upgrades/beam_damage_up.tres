@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://cws0fyc5ybq8k"]
+
+[ext_resource type="Script" uid="uid://dhh731whndgrp" path="res://scripts/upgrade_data.gd" id="1_70aa5"]
+
+[resource]
+script = ExtResource("1_70aa5")
+id = "beam_damage_up"
+display_name = "Beam Plasma +20% Damage"
+description = "Damage Beam Plasma meningkat 20%."
+target_skill_id = "beam_plasma"
+value = 1.2
+max_stacks = 3

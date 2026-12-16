@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://c4rutgv856jy4"]
+
+[ext_resource type="Script" uid="uid://dhh731whndgrp" path="res://scripts/upgrade_data.gd" id="1_o8coc"]
+
+[resource]
+script = ExtResource("1_o8coc")
+id = "sky_smite_up"
+display_name = "Sky Smite Lv Berikutnya"
+description = "Naikkan Sky Smite 1 level: meteor lebih sakit & lebih luas."
+target_skill_id = "sky_smite"
+is_skill_level_up = true

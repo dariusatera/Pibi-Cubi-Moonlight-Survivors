@@ -1,0 +1,183 @@
+[gd_scene format=3 uid="uid://iljw8pid6wjm"]
+
+[ext_resource type="Script" uid="uid://rmmb62hkco26" path="res://scripts/level_up_ui.gd" id="1_0amag"]
+
+[node name="LevelUpUI" type="CanvasLayer" unique_id=1124781158]
+process_mode = 2
+layer = 10
+visible = false
+script = ExtResource("1_0amag")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=699812831]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.45)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=898798571]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="CardsVBox" type="VBoxContainer" parent="Center" unique_id=1174461948]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Center/CardsVBox" unique_id=1201854826]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.6, 1)
+theme_override_font_sizes/font_size = 32
+text = "LEVEL UP! Pilih 1 Upgrade"
+horizontal_alignment = 1
+
+[node name="CardsRow" type="HBoxContainer" parent="Center/CardsVBox" unique_id=1188961929]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Card1" type="Button" parent="Center/CardsVBox/CardsRow" unique_id=300289986]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 214)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Center/CardsVBox/CardsRow/Card1" unique_id=2130458141]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="Center/CardsVBox/CardsRow/Card1/Margin" unique_id=140943544]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Card1Hint" type="Label" parent="Center/CardsVBox/CardsRow/Card1/Margin/VBox" unique_id=1912837471]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.55, 0.65, 0.85, 1)
+theme_override_font_sizes/font_size = 14
+text = "[ 1 ]"
+horizontal_alignment = 1
+
+[node name="Card1Name" type="Label" parent="Center/CardsVBox/CardsRow/Card1/Margin/VBox" unique_id=1205603914]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.6, 1)
+theme_override_font_sizes/font_size = 20
+text = "Kartu 1"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Card1Desc" type="Label" parent="Center/CardsVBox/CardsRow/Card1/Margin/VBox" unique_id=1510629019]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "Deskripsi kartu"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Card2" type="Button" parent="Center/CardsVBox/CardsRow" unique_id=1195294056]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 214)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Center/CardsVBox/CardsRow/Card2" unique_id=1037299736]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="Center/CardsVBox/CardsRow/Card2/Margin" unique_id=613878898]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Card2Hint" type="Label" parent="Center/CardsVBox/CardsRow/Card2/Margin/VBox" unique_id=1912837472]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.55, 0.65, 0.85, 1)
+theme_override_font_sizes/font_size = 14
+text = "[ 2 ]"
+horizontal_alignment = 1
+
+[node name="Card2Name" type="Label" parent="Center/CardsVBox/CardsRow/Card2/Margin/VBox" unique_id=395650860]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.6, 1)
+theme_override_font_sizes/font_size = 20
+text = "Kartu 2"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Card2Desc" type="Label" parent="Center/CardsVBox/CardsRow/Card2/Margin/VBox" unique_id=392789722]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "Deskripsi kartu"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Card3" type="Button" parent="Center/CardsVBox/CardsRow" unique_id=1181328555]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 214)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Center/CardsVBox/CardsRow/Card3" unique_id=321220159]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="Center/CardsVBox/CardsRow/Card3/Margin" unique_id=1220321192]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Card3Hint" type="Label" parent="Center/CardsVBox/CardsRow/Card3/Margin/VBox" unique_id=1912837473]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.55, 0.65, 0.85, 1)
+theme_override_font_sizes/font_size = 14
+text = "[ 3 ]"
+horizontal_alignment = 1
+
+[node name="Card3Name" type="Label" parent="Center/CardsVBox/CardsRow/Card3/Margin/VBox" unique_id=1172682570]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.6, 1)
+theme_override_font_sizes/font_size = 20
+text = "Kartu 3"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Card3Desc" type="Label" parent="Center/CardsVBox/CardsRow/Card3/Margin/VBox" unique_id=984404617]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "Deskripsi kartu"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="RerollButton" type="Button" parent="Center/CardsVBox" unique_id=555001337]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Reroll (3)"

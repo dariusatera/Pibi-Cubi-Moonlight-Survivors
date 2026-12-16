@@ -1,0 +1,1069 @@
+[gd_scene format=3 uid="uid://bxx2p8jjvht5e"]
+
+[ext_resource type="Script" uid="uid://p5panuwwwgq7" path="res://scripts/main.gd" id="1_152kg"]
+[ext_resource type="PackedScene" uid="uid://151npcw00v0f" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="Shader" uid="uid://1odsauj2o1u" path="res://shaders/screen_lighting.gdshader" id="3_screen_shader"]
+[ext_resource type="Script" uid="uid://drd1no2yh3den" path="res://scripts/wave_manager.gd" id="51_bu4jf"]
+[ext_resource type="Script" uid="uid://cuhkbi5b8oal" path="res://scripts/wave_entry.gd" id="52_tm6hj"]
+[ext_resource type="Resource" uid="uid://dtdifoln7v0q6" path="res://resources/waves/wave_01_ring_intro.tres" id="53_kf5aa"]
+[ext_resource type="Resource" uid="uid://br1wl4ix14e8y" path="res://resources/waves/wave_02_cluster_swarmer.tres" id="54_od4ux"]
+[ext_resource type="Resource" uid="uid://85a7k2og6q8x" path="res://resources/waves/wave_03_ring_pressure.tres" id="55_e755i"]
+[ext_resource type="Resource" uid="uid://bg38w888x8xal" path="res://resources/waves/wave_04_encircle.tres" id="56_ro3en"]
+[ext_resource type="Resource" uid="uid://doawhsorxdvh8" path="res://resources/waves/wave_05_ring_finale.tres" id="57_od4ux"]
+[ext_resource type="Resource" uid="uid://dptjn48wu72va" path="res://resources/waves/wave_06_cluster_finale.tres" id="58_xhfw6"]
+[ext_resource type="Resource" uid="uid://djas0m52c3m06" path="res://resources/waves/wave_07_charger_intro.tres" id="59_xhfw6"]
+[ext_resource type="Resource" uid="uid://dfc13paenjsqq" path="res://resources/waves/wave_08_shooter_intro.tres" id="60_1epgm"]
+[ext_resource type="PackedScene" uid="uid://iljw8pid6wjm" path="res://scenes/level_up_ui.tscn" id="60_kf5aa"]
+[ext_resource type="Resource" uid="uid://c1ixhfteq1f3i" path="res://resources/waves/wave_09_charger_late.tres" id="61_152kg"]
+[ext_resource type="Resource" uid="uid://b7jqa1onetk3r" path="res://resources/waves/wave_10_shooter_late.tres" id="62_r4e17"]
+[ext_resource type="PackedScene" uid="uid://bwhqbouehamju" path="res://scenes/pause_menu.tscn" id="66_r4e17"]
+[ext_resource type="PackedScene" uid="uid://copcgdwxgsl1j" path="res://scenes/game_over_ui.tscn" id="67_y57op"]
+[ext_resource type="Script" uid="uid://cygimdt8sufww" path="res://scripts/glow_prop.gd" id="68_glow1"]
+[ext_resource type="Script" uid="uid://d2wjn8qjr3inw" path="res://scripts/fireflies.gd" id="69_fire1"]
+[ext_resource type="Shader" uid="uid://4nwtndnx7xv6" path="res://shaders/rim_prop.gdshader" id="70_rim1"]
+[ext_resource type="Texture2D" uid="uid://d0711g87838v5" path="res://asset-map/PNG/Top-Down Simple Summer_Prop - House.png" id="prop_0"]
+[ext_resource type="Texture2D" uid="uid://dc3dr1ngttq2v" path="res://asset-map/PNG/Top-Down Simple Summer_Prop - Windmill.png" id="prop_1"]
+[ext_resource type="Texture2D" uid="uid://dbua15qbys2ht" path="res://asset-map/PNG/Top-Down Simple Summer_Prop - Castle Square.png" id="prop_2"]
+[ext_resource type="Texture2D" uid="uid://xc7h6y0jurha" path="res://asset-map/PNG/Top-Down Simple Summer_Prop - Watchtower Tall.png" id="prop_3"]
+[ext_resource type="Texture2D" uid="uid://binsmjirg8fub" path="res://asset-map/PNG/Top-Down Simple Summer_Prop - Magic Stone Tower.png" id="prop_4"]
+[ext_resource type="Texture2D" uid="uid://m66sb03jgsss" path="res://asset-map/PNG/Top-Down Simple Summer_Prop - Tent.png" id="prop_5"]
+[ext_resource type="Texture2D" uid="uid://crlew40nsjern" path="res://asset-map/PNG/Top-Down Simple Summer_Prop - Well.png" id="prop_6"]
+[ext_resource type="Texture2D" uid="uid://885n0fv3b147" path="res://asset-map/PNG/Top-Down Simple Summer_prop - Tree Large.png" id="prop_7"]
+[ext_resource type="Texture2D" uid="uid://bn4g24ohf1q7b" path="res://asset-map/PNG/Top-Down Simple Summer_Prop - Tree Medium.png" id="prop_8"]
+[ext_resource type="Texture2D" uid="uid://xkwtxitn1k3o" path="res://asset-map/PNG/Top-Down Simple Summer_Prop - Tree Small.png" id="prop_9"]
+[ext_resource type="Texture2D" uid="uid://byirp54r2uhme" path="res://asset-map/PNG/Top-Down Simple Summer_Prop - Rock 01.png" id="prop_10"]
+[ext_resource type="Texture2D" uid="uid://c76gdn7yfl5iq" path="res://asset-map/PNG/Top-Down Simple Summer_Prop - Campfire.png" id="prop_11"]
+[ext_resource type="Texture2D" uid="uid://sjka0p3pfs7m" path="res://asset-map/PNG/Top-Down Simple Summer_Prop - Treasure Chest.png" id="prop_12"]
+[ext_resource type="Texture2D" uid="uid://dct0k5jku2bo4" path="res://asset-map/PNG/Top-Down Simple Summer_Prop - Wooden Barrel.png" id="prop_13"]
+[ext_resource type="Texture2D" uid="uid://dkkeptdkdtr1y" path="res://asset-map/PNG/Top-Down Simple Summer_Prop - Tree Stump Tall.png" id="prop_14"]
+[ext_resource type="Texture2D" uid="uid://ctesek3x1mn4t" path="res://asset-map/PNG/Top-Down Simple Summer_Prop - Blue Banner.png" id="prop_15"]
+[ext_resource type="Texture2D" uid="uid://c7ycjhb8hnfag" path="res://asset-map/PNG/Top-Down Simple Summer_Prop - Wooden Fence Horizontal.png" id="prop_16"]
+[ext_resource type="Texture2D" uid="uid://coyt31qdmr6pl" path="res://asset-map/PNG/Top-Down Simple Summer_Prop - Wooden Fence Vertical.png" id="prop_17"]
+[ext_resource type="Texture2D" uid="uid://iwmga73equov" path="res://asset-map/PNG/Top-Down Simple Summer_Prop - Flag.png" id="prop_18"]
+[ext_resource type="Texture2D" uid="uid://ud5c0bvxx523" path="res://asset-map/PNG/Top-Down Simple Summer_Prop - Wooden Cart.png" id="prop_19"]
+[ext_resource type="Texture2D" uid="uid://bd0qmkuctegol" path="res://asset-map/PNG/Top-Down Simple Summer_Prop - Bushes Large.png" id="prop_20"]
+[ext_resource type="Texture2D" uid="uid://dl6ji5w5x3b3b" path="res://asset-map/PNG/Top-Down Simple Summer_Prop - Bushes Medium.png" id="prop_21"]
+[ext_resource type="Texture2D" uid="uid://gvb141m2orpe" path="res://asset-map/PNG/Top-Down Simple Summer_Ground 05.png" id="tile_0"]
+[ext_resource type="Texture2D" uid="uid://datkx6pod8hqx" path="res://asset-map/PNG/Top-Down Simple Summer_Ground 19.png" id="tile_1"]
+[ext_resource type="Texture2D" uid="uid://doevlc5gpp7qq" path="res://asset-map/PNG/Top-Down Simple Summer_Ground 21.png" id="tile_2"]
+[ext_resource type="Texture2D" uid="uid://cdacqk78g57ux" path="res://asset-map/PNG/Top-Down Simple Summer_Ground 54.png" id="tile_3"]
+[ext_resource type="Texture2D" uid="uid://b5kb7yomy5wv7" path="res://asset-map/PNG/Top-Down Simple Summer_Ground 56.png" id="tile_4"]
+[ext_resource type="Texture2D" uid="uid://by5bq0diga5q3" path="res://asset-map/PNG/Top-Down Simple Summer_Ground 40.png" id="tile_5"]
+[ext_resource type="Texture2D" uid="uid://baftb1m6mwyvx" path="res://asset-map/PNG/Top-Down Simple Summer_Ground 50.png" id="tile_6"]
+[ext_resource type="Texture2D" uid="uid://bgvhsuy8hmywu" path="res://asset-map/PNG/Top-Down Simple Summer_Ground 25.png" id="tile_7"]
+[ext_resource type="Texture2D" uid="uid://b4gn1au38v55f" path="res://asset-map/PNG/Top-Down Simple Summer_Ground 28.png" id="tile_8"]
+[ext_resource type="Texture2D" uid="uid://dw0lq0w54n40r" path="res://asset-map/PNG/Top-Down Simple Summer_Ground 30.png" id="tile_9"]
+[ext_resource type="Texture2D" uid="uid://c7a2mu3nlxnsr" path="res://asset-map/PNG/Top-Down Simple Summer_Ground 18.png" id="tile_10"]
+[ext_resource type="Texture2D" uid="uid://htyl2fm2mmud" path="res://asset-map/PNG/Top-Down Simple Summer_Ground 48.png" id="tile_11"]
+[ext_resource type="Texture2D" uid="uid://bkijd3pfnv8kj" path="res://asset-map/PNG/Top-Down Simple Summer_Ground 42.png" id="tile_12"]
+[ext_resource type="Texture2D" uid="uid://bbcpt3wapnbma" path="res://asset-map/PNG/Top-Down Simple Summer_Ground 36.png" id="tile_13"]
+[ext_resource type="Texture2D" uid="uid://cslg3af7xo4ci" path="res://asset-map/PNG/Top-Down Simple Summer_Ground 37.png" id="tile_14"]
+[ext_resource type="Texture2D" uid="uid://djvoqp23jgqxv" path="res://asset-map/PNG/Top-Down Simple Summer_Ground 10.png" id="tile_15"]
+[ext_resource type="Texture2D" uid="uid://c5rj71ajsysrl" path="res://asset-map/PNG/Top-Down Simple Summer_Ground 11.png" id="tile_16"]
+[ext_resource type="Texture2D" uid="uid://c8d0ofp4rw8ec" path="res://asset-map/PNG/Top-Down Simple Summer_Ground 12.png" id="tile_17"]
+[ext_resource type="Texture2D" uid="uid://dseegmc2bk8xt" path="res://asset-map/PNG/Top-Down Simple Summer_Ground 16.png" id="tile_18"]
+[ext_resource type="Texture2D" uid="uid://c7si7uwki38uk" path="res://asset-map/PNG/Top-Down Simple Summer_Ground 02.png" id="tile_19"]
+[ext_resource type="Texture2D" uid="uid://bj7hhx0b5281p" path="res://asset-map/PNG/Top-Down Simple Summer_Ground 27.png" id="tile_20"]
+[ext_resource type="Texture2D" uid="uid://4mnjaveldynw" path="res://asset-map/PNG/Top-Down Simple Summer_Ground 47.png" id="tile_21"]
+[ext_resource type="Texture2D" uid="uid://dmpac04r78381" path="res://asset-map/PNG/Top-Down Simple Summer_Ground 17.png" id="tile_22"]
+[ext_resource type="Texture2D" uid="uid://cecerlbdi62hr" path="res://asset-map/PNG/Top-Down Simple Summer_Ground 39.png" id="tile_23"]
+[ext_resource type="Texture2D" uid="uid://ib0hmmcbk04w" path="res://asset-map/PNG/Top-Down Simple Summer_Ground 34.png" id="tile_24"]
+[ext_resource type="Texture2D" uid="uid://cxsjfvx5pgkc3" path="res://asset-map/PNG/Top-Down Simple Summer_Ground 26.png" id="tile_25"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape_wall_h"]
+size = Vector2(2384, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape_wall_v"]
+size = Vector2(40, 1872)
+
+[sub_resource type="RectangleShape2D" id="Rect_150x55"]
+size = Vector2(150, 55)
+
+[sub_resource type="RectangleShape2D" id="Rect_110x60"]
+size = Vector2(110, 60)
+
+[sub_resource type="RectangleShape2D" id="Rect_80x45"]
+size = Vector2(80, 45)
+
+[sub_resource type="RectangleShape2D" id="Rect_75x45"]
+size = Vector2(75, 45)
+
+[sub_resource type="RectangleShape2D" id="Rect_130x55"]
+size = Vector2(130, 55)
+
+[sub_resource type="RectangleShape2D" id="Rect_70x40"]
+size = Vector2(70, 40)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rim"]
+shader = ExtResource("70_rim1")
+shader_parameter/moon_rim_color = Color(0.65, 0.78, 1, 1)
+shader_parameter/moon_light_dir = Vector2(-0.55, -0.835)
+shader_parameter/rim_strength = 0.45
+shader_parameter/rim_width_px = 1.5
+
+[sub_resource type="RectangleShape2D" id="Rect_36x26"]
+size = Vector2(36, 26)
+
+[sub_resource type="RectangleShape2D" id="Rect_28x22"]
+size = Vector2(28, 22)
+
+[sub_resource type="RectangleShape2D" id="Rect_55x30"]
+size = Vector2(55, 30)
+
+[sub_resource type="RectangleShape2D" id="Rect_58x40"]
+size = Vector2(58, 40)
+
+[sub_resource type="RectangleShape2D" id="Rect_40x30"]
+size = Vector2(40, 30)
+
+[sub_resource type="RectangleShape2D" id="Rect_40x25"]
+size = Vector2(40, 25)
+
+[sub_resource type="RectangleShape2D" id="Rect_24x18"]
+size = Vector2(24, 18)
+
+[sub_resource type="RectangleShape2D" id="Rect_120x40"]
+size = Vector2(120, 40)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_screen"]
+shader = ExtResource("3_screen_shader")
+shader_parameter/night_strength = 1.0
+shader_parameter/saturation = 0.94
+shader_parameter/vibrance_strength = 0.18
+shader_parameter/contrast_amount = 0.14
+shader_parameter/sun_ray_strength = 0.05
+shader_parameter/sun_brightness = 0.850000016625
+shader_parameter/charge_darkness = 0.0
+shader_parameter/bloom_strength = 0.5
+shader_parameter/bloom_threshold = 0.9
+shader_parameter/focus_pos = Vector2(0.5, 0.5)
+shader_parameter/focus_radius = 0.17
+shader_parameter/pool_pos = Vector2(0.5, 0.5)
+shader_parameter/pool_radius = 0.3
+shader_parameter/pool_strength = 1.0
+shader_parameter/pool_tint = Vector3(1.75, 1.55, 1.2)
+shader_parameter/cam_world_pos = Vector2(0, 0)
+shader_parameter/viewport_world_size = Vector2(1152, 648)
+shader_parameter/moonbreak_amount = 1.0
+shader_parameter/moon_pool_radius_min = 320.000014725
+shader_parameter/moon_pool_radius_max = 720.000033725
+shader_parameter/moon_pool_falloff = 1.20000003325
+shader_parameter/moon_pool_drift = Vector2(26, 14)
+shader_parameter/charge_light_pos = Vector2(0.5, 0.5)
+shader_parameter/charge_light_amount = 0.0
+shader_parameter/charge_light_tint = Vector3(1.45, 1.2, 0.82)
+shader_parameter/charge_light_radius_min = 0.075
+shader_parameter/charge_light_radius_max = 0.26
+shader_parameter/beam_light_from = Vector2(0.5, 0.5)
+shader_parameter/beam_light_to = Vector2(0.5, 0.5)
+shader_parameter/beam_light_energy = 0.0
+shader_parameter/beam_light_from_2 = Vector2(0.5, 0.5)
+shader_parameter/beam_light_to_2 = Vector2(0.5, 0.5)
+shader_parameter/beam_light_energy_2 = 0.0
+shader_parameter/beam_light_from_3 = Vector2(0.5, 0.5)
+shader_parameter/beam_light_to_3 = Vector2(0.5, 0.5)
+shader_parameter/beam_light_energy_3 = 0.0
+shader_parameter/beam_impact_pos = Vector2(0.5, 0.5)
+shader_parameter/beam_light_core_halfwidth = 0.018
+shader_parameter/beam_light_tint = Vector3(1.75, 1.5, 1.05)
+shader_parameter/beam_light_tight_sigma = 0.035
+shader_parameter/beam_light_wide_sigma = 0.12
+shader_parameter/beam_light_tight_gain = 1.05
+shader_parameter/beam_light_wide_gain = 0.5
+shader_parameter/impact_light_amount = 0.0
+shader_parameter/impact_light_radius = 0.16
+shader_parameter/meteor_light_pos = Vector2(0.5, 0.5)
+shader_parameter/meteor_light_amount = 0.0
+shader_parameter/meteor_light_tint = Vector3(2.1, 1.3, 0.55)
+shader_parameter/boomerang_light_pos = Vector2(0.5, 0.5)
+shader_parameter/boomerang_light_amount = 0.0
+shader_parameter/boomerang_light_tint = Vector3(0.85, 1.65, 2.05)
+shader_parameter/boomerang_light_radius = 0.11
+shader_parameter/dash_light_pos = Vector2(0.5, 0.5)
+shader_parameter/dash_light_amount = 0.0
+shader_parameter/dash_light_tint = Vector3(1.9, 1.05, 0.45)
+shader_parameter/dash_light_radius = 0.22
+shader_parameter/gem_light_pos = Vector2(-10, -10)
+shader_parameter/gem_light_amount = 0.0
+shader_parameter/gem_light_pos_2 = Vector2(-10, -10)
+shader_parameter/gem_light_amount_2 = 0.0
+shader_parameter/gem_light_pos_3 = Vector2(-10, -10)
+shader_parameter/gem_light_amount_3 = 0.0
+shader_parameter/gem_light_pos_4 = Vector2(-10, -10)
+shader_parameter/gem_light_amount_4 = 0.0
+shader_parameter/gem_light_pos_5 = Vector2(-10, -10)
+shader_parameter/gem_light_amount_5 = 0.0
+shader_parameter/gem_light_pos_6 = Vector2(-10, -10)
+shader_parameter/gem_light_amount_6 = 0.0
+shader_parameter/gem_light_pos_7 = Vector2(-10, -10)
+shader_parameter/gem_light_amount_7 = 0.0
+shader_parameter/gem_light_pos_8 = Vector2(-10, -10)
+shader_parameter/gem_light_amount_8 = 0.0
+shader_parameter/gem_light_tint = Vector3(0.85, 1.65, 2.05)
+shader_parameter/gem_light_radius = 0.028
+shader_parameter/prop_light_pos = Vector2(-10, -10)
+shader_parameter/prop_light_amount = 0.0
+shader_parameter/prop_light_tint = Vector3(0.85, 1.65, 2.05)
+shader_parameter/prop_light_radius = 0.035
+shader_parameter/prop_light_pos_2 = Vector2(-10, -10)
+shader_parameter/prop_light_amount_2 = 0.0
+shader_parameter/prop_light_tint_2 = Vector3(0.85, 1.65, 2.05)
+shader_parameter/prop_light_radius_2 = 0.035
+shader_parameter/prop_light_pos_3 = Vector2(-10, -10)
+shader_parameter/prop_light_amount_3 = 0.0
+shader_parameter/prop_light_tint_3 = Vector3(0.85, 1.65, 2.05)
+shader_parameter/prop_light_radius_3 = 0.035
+shader_parameter/prop_light_pos_4 = Vector2(-10, -10)
+shader_parameter/prop_light_amount_4 = 0.0
+shader_parameter/prop_light_tint_4 = Vector3(0.85, 1.65, 2.05)
+shader_parameter/prop_light_radius_4 = 0.035
+shader_parameter/prop_light_pos_5 = Vector2(-10, -10)
+shader_parameter/prop_light_amount_5 = 0.0
+shader_parameter/prop_light_tint_5 = Vector3(0.85, 1.65, 2.05)
+shader_parameter/prop_light_radius_5 = 0.035
+shader_parameter/prop_light_pos_6 = Vector2(-10, -10)
+shader_parameter/prop_light_amount_6 = 0.0
+shader_parameter/prop_light_tint_6 = Vector3(0.85, 1.65, 2.05)
+shader_parameter/prop_light_radius_6 = 0.035
+shader_parameter/player_light_pos = Vector2(-10, -10)
+shader_parameter/player_occlusion_radius = 0.09
+shader_parameter/campfire_player_floor = 0.85
+shader_parameter/chroma_strength = 0.001
+shader_parameter/grain_strength = 0.008
+shader_parameter/ao_strength = 0.12
+shader_parameter/aspect_ratio = 1.7778
+shader_parameter/bloom_texel = Vector2(0.000868, 0.001543)
+shader_parameter/viewport_px = Vector2(1152, 648)
+shader_parameter/warm_top = Vector3(1.11, 1.02, 0.84)
+shader_parameter/cool_bottom = Vector3(1.03, 1, 0.98)
+shader_parameter/sun_color = Vector3(1, 0.95, 0.8)
+shader_parameter/night_global_tint = Vector3(0.45, 0.55, 0.85)
+shader_parameter/night_top = Vector3(1.06, 1.06, 1.1)
+shader_parameter/night_bottom = Vector3(0.8, 0.87, 1)
+shader_parameter/moon_color = Vector3(0.62, 0.74, 1.05)
+shader_parameter/night_saturation = 0.8
+shader_parameter/night_vibrance_strength = 0.06
+shader_parameter/night_contrast = 0.22
+shader_parameter/night_ray_strength = 0.1
+shader_parameter/night_ao_strength = 0.18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t5ykj"]
+bg_color = Color(0.05, 0.08, 0.12, 0.85)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e755i"]
+bg_color = Color(0.3, 0.9, 0.75, 1)
+
+[sub_resource type="Environment" id="Environment_152kg"]
+background_mode = 3
+glow_enabled = true
+glow_intensity = 1.3
+glow_bloom = 0.25
+glow_blend_mode = 0
+glow_hdr_threshold = 0.85
+
+[node name="Main" type="Node2D" unique_id=940258562]
+script = ExtResource("1_152kg")
+
+[node name="GroundTiles" type="Node2D" parent="." unique_id=114960370]
+z_index = -20
+
+[node name="Tile_0_0" type="Sprite2D" parent="GroundTiles" unique_id=1853813087]
+position = Vector2(-1024, -768)
+texture = ExtResource("tile_0")
+
+[node name="Tile_0_1" type="Sprite2D" parent="GroundTiles" unique_id=603214448]
+position = Vector2(-768, -768)
+texture = ExtResource("tile_0")
+
+[node name="Tile_0_2" type="Sprite2D" parent="GroundTiles" unique_id=942008210]
+position = Vector2(-512, -768)
+texture = ExtResource("tile_1")
+
+[node name="Tile_0_3" type="Sprite2D" parent="GroundTiles" unique_id=642377637]
+position = Vector2(-256, -768)
+texture = ExtResource("tile_2")
+
+[node name="Tile_0_4" type="Sprite2D" parent="GroundTiles" unique_id=1626547842]
+position = Vector2(0, -768)
+texture = ExtResource("tile_3")
+
+[node name="Tile_0_5" type="Sprite2D" parent="GroundTiles" unique_id=1430452337]
+position = Vector2(256, -768)
+texture = ExtResource("tile_4")
+
+[node name="Tile_0_6" type="Sprite2D" parent="GroundTiles" unique_id=777179664]
+position = Vector2(512, -768)
+texture = ExtResource("tile_5")
+
+[node name="Tile_0_7" type="Sprite2D" parent="GroundTiles" unique_id=928256569]
+position = Vector2(768, -768)
+texture = ExtResource("tile_6")
+
+[node name="Tile_0_8" type="Sprite2D" parent="GroundTiles" unique_id=416502394]
+position = Vector2(1024, -768)
+texture = ExtResource("tile_7")
+
+[node name="Tile_1_0" type="Sprite2D" parent="GroundTiles" unique_id=2076070436]
+position = Vector2(-1024, -512)
+texture = ExtResource("tile_8")
+
+[node name="Tile_1_1" type="Sprite2D" parent="GroundTiles" unique_id=1878623123]
+position = Vector2(-768, -512)
+texture = ExtResource("tile_9")
+
+[node name="Tile_1_2" type="Sprite2D" parent="GroundTiles" unique_id=2000869564]
+position = Vector2(-512, -512)
+texture = ExtResource("tile_7")
+
+[node name="Tile_1_3" type="Sprite2D" parent="GroundTiles" unique_id=765627819]
+position = Vector2(-256, -512)
+texture = ExtResource("tile_10")
+
+[node name="Tile_1_4" type="Sprite2D" parent="GroundTiles" unique_id=1573990999]
+position = Vector2(0, -512)
+texture = ExtResource("tile_11")
+
+[node name="Tile_1_5" type="Sprite2D" parent="GroundTiles" unique_id=1213687605]
+position = Vector2(256, -512)
+texture = ExtResource("tile_12")
+
+[node name="Tile_1_6" type="Sprite2D" parent="GroundTiles" unique_id=488233653]
+position = Vector2(512, -512)
+texture = ExtResource("tile_11")
+
+[node name="Tile_1_7" type="Sprite2D" parent="GroundTiles" unique_id=136057881]
+position = Vector2(768, -512)
+texture = ExtResource("tile_13")
+
+[node name="Tile_1_8" type="Sprite2D" parent="GroundTiles" unique_id=297027534]
+position = Vector2(1024, -512)
+texture = ExtResource("tile_1")
+
+[node name="Tile_2_0" type="Sprite2D" parent="GroundTiles" unique_id=200836494]
+position = Vector2(-1024, -256)
+texture = ExtResource("tile_3")
+
+[node name="Tile_2_1" type="Sprite2D" parent="GroundTiles" unique_id=2124759187]
+position = Vector2(-768, -256)
+texture = ExtResource("tile_4")
+
+[node name="Tile_2_2" type="Sprite2D" parent="GroundTiles" unique_id=1032729546]
+position = Vector2(-512, -256)
+texture = ExtResource("tile_14")
+
+[node name="Tile_2_3" type="Sprite2D" parent="GroundTiles" unique_id=633899222]
+position = Vector2(-256, -256)
+texture = ExtResource("tile_8")
+
+[node name="Tile_2_4" type="Sprite2D" parent="GroundTiles" unique_id=1741863736]
+position = Vector2(0, -256)
+texture = ExtResource("tile_13")
+
+[node name="Tile_2_5" type="Sprite2D" parent="GroundTiles" unique_id=229198754]
+position = Vector2(256, -256)
+texture = ExtResource("tile_15")
+
+[node name="Tile_2_6" type="Sprite2D" parent="GroundTiles" unique_id=1109586158]
+position = Vector2(512, -256)
+texture = ExtResource("tile_16")
+
+[node name="Tile_2_7" type="Sprite2D" parent="GroundTiles" unique_id=1371157965]
+position = Vector2(768, -256)
+texture = ExtResource("tile_17")
+
+[node name="Tile_2_8" type="Sprite2D" parent="GroundTiles" unique_id=85363081]
+position = Vector2(1024, -256)
+texture = ExtResource("tile_18")
+
+[node name="Tile_3_0" type="Sprite2D" parent="GroundTiles" unique_id=589044412]
+position = Vector2(-1024, 0)
+texture = ExtResource("tile_0")
+
+[node name="Tile_3_1" type="Sprite2D" parent="GroundTiles" unique_id=524486359]
+position = Vector2(-768, 0)
+texture = ExtResource("tile_1")
+
+[node name="Tile_3_2" type="Sprite2D" parent="GroundTiles" unique_id=881776640]
+position = Vector2(-512, 0)
+texture = ExtResource("tile_16")
+
+[node name="Tile_3_3" type="Sprite2D" parent="GroundTiles" unique_id=2099496479]
+position = Vector2(-256, 0)
+texture = ExtResource("tile_16")
+
+[node name="Tile_3_4" type="Sprite2D" parent="GroundTiles" unique_id=1512435745]
+texture = ExtResource("tile_2")
+
+[node name="Tile_3_5" type="Sprite2D" parent="GroundTiles" unique_id=2015893001]
+position = Vector2(256, 0)
+texture = ExtResource("tile_7")
+
+[node name="Tile_3_6" type="Sprite2D" parent="GroundTiles" unique_id=1809250106]
+position = Vector2(512, 0)
+texture = ExtResource("tile_19")
+
+[node name="Tile_3_7" type="Sprite2D" parent="GroundTiles" unique_id=938566320]
+position = Vector2(768, 0)
+texture = ExtResource("tile_20")
+
+[node name="Tile_3_8" type="Sprite2D" parent="GroundTiles" unique_id=1144395396]
+position = Vector2(1024, 0)
+texture = ExtResource("tile_14")
+
+[node name="Tile_4_0" type="Sprite2D" parent="GroundTiles" unique_id=257046945]
+position = Vector2(-1024, 256)
+texture = ExtResource("tile_5")
+
+[node name="Tile_4_1" type="Sprite2D" parent="GroundTiles" unique_id=158868299]
+position = Vector2(-768, 256)
+texture = ExtResource("tile_21")
+
+[node name="Tile_4_2" type="Sprite2D" parent="GroundTiles" unique_id=1609466702]
+position = Vector2(-512, 256)
+texture = ExtResource("tile_19")
+
+[node name="Tile_4_3" type="Sprite2D" parent="GroundTiles" unique_id=1226824499]
+position = Vector2(-256, 256)
+texture = ExtResource("tile_22")
+
+[node name="Tile_4_4" type="Sprite2D" parent="GroundTiles" unique_id=710221154]
+position = Vector2(0, 256)
+texture = ExtResource("tile_20")
+
+[node name="Tile_4_5" type="Sprite2D" parent="GroundTiles" unique_id=1138521269]
+position = Vector2(256, 256)
+texture = ExtResource("tile_11")
+
+[node name="Tile_4_6" type="Sprite2D" parent="GroundTiles" unique_id=632366805]
+position = Vector2(512, 256)
+texture = ExtResource("tile_9")
+
+[node name="Tile_4_7" type="Sprite2D" parent="GroundTiles" unique_id=1801541153]
+position = Vector2(768, 256)
+texture = ExtResource("tile_5")
+
+[node name="Tile_4_8" type="Sprite2D" parent="GroundTiles" unique_id=90254347]
+position = Vector2(1024, 256)
+texture = ExtResource("tile_4")
+
+[node name="Tile_5_0" type="Sprite2D" parent="GroundTiles" unique_id=1538535627]
+position = Vector2(-1024, 512)
+texture = ExtResource("tile_0")
+
+[node name="Tile_5_1" type="Sprite2D" parent="GroundTiles" unique_id=229107999]
+position = Vector2(-768, 512)
+texture = ExtResource("tile_11")
+
+[node name="Tile_5_2" type="Sprite2D" parent="GroundTiles" unique_id=1513061563]
+position = Vector2(-512, 512)
+texture = ExtResource("tile_6")
+
+[node name="Tile_5_3" type="Sprite2D" parent="GroundTiles" unique_id=185620414]
+position = Vector2(-256, 512)
+texture = ExtResource("tile_23")
+
+[node name="Tile_5_4" type="Sprite2D" parent="GroundTiles" unique_id=1564241780]
+position = Vector2(0, 512)
+texture = ExtResource("tile_15")
+
+[node name="Tile_5_5" type="Sprite2D" parent="GroundTiles" unique_id=2018577338]
+position = Vector2(256, 512)
+texture = ExtResource("tile_16")
+
+[node name="Tile_5_6" type="Sprite2D" parent="GroundTiles" unique_id=1190778004]
+position = Vector2(512, 512)
+texture = ExtResource("tile_16")
+
+[node name="Tile_5_7" type="Sprite2D" parent="GroundTiles" unique_id=2103519390]
+position = Vector2(768, 512)
+texture = ExtResource("tile_17")
+
+[node name="Tile_5_8" type="Sprite2D" parent="GroundTiles" unique_id=1108753199]
+position = Vector2(1024, 512)
+texture = ExtResource("tile_1")
+
+[node name="Tile_6_0" type="Sprite2D" parent="GroundTiles" unique_id=579495626]
+position = Vector2(-1024, 768)
+texture = ExtResource("tile_6")
+
+[node name="Tile_6_1" type="Sprite2D" parent="GroundTiles" unique_id=1399213774]
+position = Vector2(-768, 768)
+texture = ExtResource("tile_24")
+
+[node name="Tile_6_2" type="Sprite2D" parent="GroundTiles" unique_id=1830140102]
+position = Vector2(-512, 768)
+texture = ExtResource("tile_13")
+
+[node name="Tile_6_3" type="Sprite2D" parent="GroundTiles" unique_id=1366787369]
+position = Vector2(-256, 768)
+texture = ExtResource("tile_14")
+
+[node name="Tile_6_4" type="Sprite2D" parent="GroundTiles" unique_id=1648450077]
+position = Vector2(0, 768)
+texture = ExtResource("tile_18")
+
+[node name="Tile_6_5" type="Sprite2D" parent="GroundTiles" unique_id=2067106738]
+position = Vector2(256, 768)
+texture = ExtResource("tile_25")
+
+[node name="Tile_6_6" type="Sprite2D" parent="GroundTiles" unique_id=72159348]
+position = Vector2(512, 768)
+texture = ExtResource("tile_25")
+
+[node name="Tile_6_7" type="Sprite2D" parent="GroundTiles" unique_id=1337626676]
+position = Vector2(768, 768)
+texture = ExtResource("tile_20")
+
+[node name="Tile_6_8" type="Sprite2D" parent="GroundTiles" unique_id=924422366]
+position = Vector2(1024, 768)
+texture = ExtResource("tile_7")
+
+[node name="Bounds" type="StaticBody2D" parent="." unique_id=455404472]
+
+[node name="North" type="CollisionShape2D" parent="Bounds" unique_id=873985183]
+position = Vector2(0, -916)
+shape = SubResource("RectangleShape_wall_h")
+
+[node name="South" type="CollisionShape2D" parent="Bounds" unique_id=526935472]
+position = Vector2(0, 916)
+shape = SubResource("RectangleShape_wall_h")
+
+[node name="West" type="CollisionShape2D" parent="Bounds" unique_id=24520661]
+position = Vector2(-1172, 0)
+shape = SubResource("RectangleShape_wall_v")
+
+[node name="East" type="CollisionShape2D" parent="Bounds" unique_id=588643215]
+position = Vector2(1172, 0)
+shape = SubResource("RectangleShape_wall_v")
+
+[node name="World" type="Node2D" parent="." unique_id=1906658705]
+y_sort_enabled = true
+
+[node name="House" type="StaticBody2D" parent="World" unique_id=1856014942]
+position = Vector2(-850, -620)
+
+[node name="Sprite" type="Sprite2D" parent="World/House" unique_id=1621948690]
+position = Vector2(0, -134.4)
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("prop_0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/House" unique_id=700157663]
+position = Vector2(0, -21.5)
+shape = SubResource("Rect_150x55")
+
+[node name="Windmill" type="StaticBody2D" parent="World" unique_id=225041174]
+position = Vector2(950, -650)
+
+[node name="Sprite" type="Sprite2D" parent="World/Windmill" unique_id=129728896]
+position = Vector2(0, -162)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("prop_1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Windmill" unique_id=526643105]
+position = Vector2(0, -24)
+shape = SubResource("Rect_110x60")
+
+[node name="CastleSquare" type="StaticBody2D" parent="World" unique_id=2001313334]
+position = Vector2(250, -800)
+
+[node name="Sprite" type="Sprite2D" parent="World/CastleSquare" unique_id=773316676]
+position = Vector2(0, -100)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("prop_2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/CastleSquare" unique_id=1811389876]
+position = Vector2(0, -21.5)
+shape = SubResource("Rect_150x55")
+
+[node name="WatchtowerTall" type="StaticBody2D" parent="World" unique_id=1127237880]
+position = Vector2(880, 620)
+
+[node name="Sprite" type="Sprite2D" parent="World/WatchtowerTall" unique_id=1747184228]
+position = Vector2(0, -85)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("prop_3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WatchtowerTall" unique_id=779677899]
+position = Vector2(0, -16.5)
+shape = SubResource("Rect_80x45")
+
+[node name="MagicTower" type="StaticBody2D" parent="World" unique_id=636083379]
+position = Vector2(-950, 650)
+
+[node name="Sprite" type="Sprite2D" parent="World/MagicTower" unique_id=1877759731]
+position = Vector2(0, -100)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("prop_4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/MagicTower" unique_id=387559392]
+position = Vector2(0, -16.5)
+shape = SubResource("Rect_75x45")
+
+[node name="Tent" type="StaticBody2D" parent="World" unique_id=1089055561]
+position = Vector2(-480, 620)
+
+[node name="Sprite" type="Sprite2D" parent="World/Tent" unique_id=531978351]
+position = Vector2(0, -70)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("prop_5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tent" unique_id=512475619]
+position = Vector2(0, -21.5)
+shape = SubResource("Rect_130x55")
+
+[node name="Well" type="StaticBody2D" parent="World" unique_id=154349070]
+position = Vector2(-350, -650)
+
+[node name="Sprite" type="Sprite2D" parent="World/Well" unique_id=672202467]
+position = Vector2(0, -45)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("prop_6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Well" unique_id=1731684297]
+position = Vector2(0, -14)
+shape = SubResource("Rect_70x40")
+
+[node name="TreeLarge" type="StaticBody2D" parent="World" unique_id=59652511]
+position = Vector2(-650, -150)
+
+[node name="Sprite" type="Sprite2D" parent="World/TreeLarge" unique_id=1587369700]
+material = SubResource("ShaderMaterial_rim")
+position = Vector2(0, -100.8)
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("prop_7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/TreeLarge" unique_id=1272618652]
+position = Vector2(0, -7)
+shape = SubResource("Rect_36x26")
+
+[node name="TreeMedium1" type="StaticBody2D" parent="World" unique_id=915061103]
+position = Vector2(650, -250)
+
+[node name="Sprite" type="Sprite2D" parent="World/TreeMedium1" unique_id=1103838473]
+material = SubResource("ShaderMaterial_rim")
+position = Vector2(0, -90)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("prop_8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/TreeMedium1" unique_id=1204991335]
+position = Vector2(0, -7)
+shape = SubResource("Rect_36x26")
+
+[node name="TreeSmall" type="StaticBody2D" parent="World" unique_id=666936631]
+position = Vector2(450, 500)
+
+[node name="Sprite" type="Sprite2D" parent="World/TreeSmall" unique_id=1208045530]
+material = SubResource("ShaderMaterial_rim")
+position = Vector2(0, -70)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("prop_9")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/TreeSmall" unique_id=1580523849]
+position = Vector2(0, -5)
+shape = SubResource("Rect_28x22")
+
+[node name="TreeMedium2" type="StaticBody2D" parent="World" unique_id=538085197]
+position = Vector2(-850, 450)
+
+[node name="Sprite" type="Sprite2D" parent="World/TreeMedium2" unique_id=2076164484]
+material = SubResource("ShaderMaterial_rim")
+position = Vector2(0, -80)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("prop_8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/TreeMedium2" unique_id=238723652]
+position = Vector2(0, -7)
+shape = SubResource("Rect_36x26")
+
+[node name="Rock01" type="StaticBody2D" parent="World" unique_id=1306353906]
+position = Vector2(180, -350)
+
+[node name="Sprite" type="Sprite2D" parent="World/Rock01" unique_id=214243106]
+material = SubResource("ShaderMaterial_rim")
+position = Vector2(0, -30)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("prop_10")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Rock01" unique_id=831457443]
+position = Vector2(0, -9)
+shape = SubResource("Rect_55x30")
+
+[node name="Campfire" type="StaticBody2D" parent="World" unique_id=1573007353]
+position = Vector2(300, 420)
+
+[node name="Sprite" type="Sprite2D" parent="World/Campfire" unique_id=1759336648]
+position = Vector2(0, -40)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("prop_11")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Campfire" unique_id=1912837491]
+position = Vector2(0, -24)
+shape = SubResource("Rect_58x40")
+
+[node name="TreasureChest" type="Node2D" parent="World" unique_id=1849912159]
+position = Vector2(520, -600)
+
+[node name="Sprite" type="Sprite2D" parent="World/TreasureChest" unique_id=1459738282]
+material = SubResource("ShaderMaterial_rim")
+position = Vector2(0, -36)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("prop_12")
+
+[node name="Barrel" type="StaticBody2D" parent="World" unique_id=569030715]
+position = Vector2(150, 250)
+
+[node name="Sprite" type="Sprite2D" parent="World/Barrel" unique_id=676777838]
+material = SubResource("ShaderMaterial_rim")
+position = Vector2(0, -35)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("prop_13")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Barrel" unique_id=1627499331]
+position = Vector2(0, -9)
+shape = SubResource("Rect_40x30")
+
+[node name="StumpTall" type="StaticBody2D" parent="World" unique_id=1334350084]
+position = Vector2(-600, 750)
+
+[node name="Sprite" type="Sprite2D" parent="World/StumpTall" unique_id=595343231]
+position = Vector2(0, -35)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("prop_14")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/StumpTall" unique_id=1248393429]
+position = Vector2(0, -6.5)
+shape = SubResource("Rect_40x25")
+
+[node name="BannerBlue1" type="StaticBody2D" parent="World" unique_id=1791690599]
+position = Vector2(-170, 90)
+
+[node name="Sprite" type="Sprite2D" parent="World/BannerBlue1" unique_id=674109387]
+material = SubResource("ShaderMaterial_rim")
+position = Vector2(0, -42)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("prop_15")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/BannerBlue1" unique_id=726657420]
+position = Vector2(0, -3)
+shape = SubResource("Rect_24x18")
+
+[node name="BannerBlue2" type="StaticBody2D" parent="World" unique_id=1264848133]
+position = Vector2(170, 90)
+
+[node name="Sprite" type="Sprite2D" parent="World/BannerBlue2" unique_id=1255394585]
+material = SubResource("ShaderMaterial_rim")
+position = Vector2(0, -42)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("prop_15")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/BannerBlue2" unique_id=1867293118]
+position = Vector2(0, -3)
+shape = SubResource("Rect_24x18")
+
+[node name="FenceH" type="Node2D" parent="World" unique_id=992207582]
+position = Vector2(-420, -140)
+
+[node name="Sprite" type="Sprite2D" parent="World/FenceH" unique_id=354788063]
+position = Vector2(0, -20)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("prop_16")
+
+[node name="FenceV" type="Node2D" parent="World" unique_id=1310952489]
+position = Vector2(140, -420)
+
+[node name="Sprite" type="Sprite2D" parent="World/FenceV" unique_id=110294121]
+position = Vector2(0, -55)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("prop_17")
+
+[node name="FlagRed" type="Node2D" parent="World" unique_id=1395726693]
+position = Vector2(350, -150)
+
+[node name="Sprite" type="Sprite2D" parent="World/FlagRed" unique_id=1253793803]
+position = Vector2(0, -40)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("prop_18")
+
+[node name="Cart" type="StaticBody2D" parent="World" unique_id=1656858692]
+position = Vector2(-750, 780)
+
+[node name="Sprite" type="Sprite2D" parent="World/Cart" unique_id=327943726]
+position = Vector2(0, -40)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("prop_19")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Cart" unique_id=1277756577]
+position = Vector2(0, -14)
+shape = SubResource("Rect_120x40")
+
+[node name="BushesLarge" type="Node2D" parent="World" unique_id=65326649]
+position = Vector2(-500, -250)
+
+[node name="Sprite" type="Sprite2D" parent="World/BushesLarge" unique_id=103338880]
+material = SubResource("ShaderMaterial_rim")
+position = Vector2(0, -42)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("prop_20")
+
+[node name="BushesMedium" type="Node2D" parent="World" unique_id=1902860649]
+position = Vector2(750, 50)
+
+[node name="Sprite" type="Sprite2D" parent="World/BushesMedium" unique_id=1439966277]
+material = SubResource("ShaderMaterial_rim")
+position = Vector2(0, -42)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("prop_21")
+
+[node name="CampfireGlow" type="Node2D" parent="World" unique_id=1162471525]
+position = Vector2(300, 420)
+script = ExtResource("68_glow1")
+kind = 3
+glow_color = Color(2.2, 1.05, 0.32, 1)
+light_radius = 1.0
+visual_offset = Vector2(0, -40)
+flame_offset = Vector2(5, -6)
+
+[node name="MushroomCyan" type="Node2D" parent="World" unique_id=1286209999]
+position = Vector2(-820, -420)
+script = ExtResource("68_glow1")
+glow_color = Color(1.9, 1.8124079, 1.7072412, 1)
+base_amount = 1.0
+visual_offset = Vector2(0, -6)
+
+[node name="MushroomViolet" type="Node2D" parent="World" unique_id=781556669]
+position = Vector2(880, -420)
+script = ExtResource("68_glow1")
+glow_color = Color(1.5, 0.7, 2.2, 1)
+visual_offset = Vector2(0, -6)
+
+[node name="MushroomCyan2" type="Node2D" parent="World" unique_id=1906889355]
+position = Vector2(60, 760)
+script = ExtResource("68_glow1")
+glow_color = Color(1.2, 1.9, 0.5, 1)
+base_amount = 0.75
+visual_offset = Vector2(0, -6)
+
+[node name="MushroomCyan3" type="Node2D" parent="World" unique_id=2000000001]
+position = Vector2(-300, -680)
+script = ExtResource("68_glow1")
+glow_color = Color(0.35, 1.6, 2, 1)
+visual_offset = Vector2(0, -6)
+
+[node name="MushroomViolet2" type="Node2D" parent="World" unique_id=2000000002]
+position = Vector2(380, -640)
+script = ExtResource("68_glow1")
+glow_color = Color(1.55, 0.75, 2.2, 1)
+visual_offset = Vector2(0, -6)
+
+[node name="MushroomGreen" type="Node2D" parent="World" unique_id=2000000003]
+position = Vector2(-980, 180)
+script = ExtResource("68_glow1")
+glow_color = Color(1.2, 1.9, 0.5, 1)
+visual_offset = Vector2(0, -6)
+
+[node name="MushroomPink" type="Node2D" parent="World" unique_id=2000000004]
+position = Vector2(980, 120)
+script = ExtResource("68_glow1")
+glow_color = Color(1.9, 0.6, 1.5, 1)
+visual_offset = Vector2(0, -6)
+
+[node name="MushroomCyan4" type="Node2D" parent="World" unique_id=2000000005]
+position = Vector2(-760, 560)
+script = ExtResource("68_glow1")
+glow_color = Color(0.4, 1.5, 1.9, 1)
+visual_offset = Vector2(0, -6)
+
+[node name="MushroomViolet3" type="Node2D" parent="World" unique_id=2000000006]
+position = Vector2(820, 620)
+script = ExtResource("68_glow1")
+glow_color = Color(1.5, 0.7, 2.2, 1)
+base_amount = 0.85
+visual_offset = Vector2(0, -6)
+
+[node name="CrystalCyan" type="Node2D" parent="World" unique_id=99057129]
+position = Vector2(-340, 30)
+script = ExtResource("68_glow1")
+kind = 1
+glow_color = Color(1.9, 0, 0.024980012, 1)
+
+[node name="CrystalViolet" type="Node2D" parent="World" unique_id=521649044]
+position = Vector2(540, -40)
+script = ExtResource("68_glow1")
+kind = 1
+glow_color = Color(1.55, 0.75, 2.2, 1)
+
+[node name="FlowerCyan" type="Node2D" parent="World" unique_id=527801617]
+position = Vector2(180, 300)
+script = ExtResource("68_glow1")
+kind = 2
+glow_color = Color(0.4, 1.5, 1.9, 1)
+light_radius = 0.025
+base_amount = 0.8
+
+[node name="FlowerViolet" type="Node2D" parent="World" unique_id=2095062923]
+position = Vector2(-170, 320)
+script = ExtResource("68_glow1")
+kind = 2
+glow_color = Color(1.9, 0.6, 1.5, 1)
+light_radius = 0.025
+base_amount = 0.8
+
+[node name="FlowerCyan2" type="Node2D" parent="World" unique_id=1658029030]
+position = Vector2(60, -195)
+script = ExtResource("68_glow1")
+kind = 2
+glow_color = Color(0.4, 1.5, 1.9, 1)
+light_radius = 0.025
+base_amount = 0.8
+
+[node name="Fireflies" type="CPUParticles2D" parent="World" unique_id=949179401]
+position = Vector2(0, 120)
+script = ExtResource("69_fire1")
+
+[node name="Player" parent="World" unique_id=1063043117 instance=ExtResource("2_player")]
+position = Vector2(0, 120)
+screen_fx_path = NodePath("../../LightingFX/LightingQuad")
+
+[node name="WaveManager" type="Node2D" parent="World" unique_id=1164464055]
+script = ExtResource("51_bu4jf")
+waves = Array[ExtResource("52_tm6hj")]([ExtResource("53_kf5aa"), ExtResource("54_od4ux"), ExtResource("55_e755i"), ExtResource("56_ro3en"), ExtResource("57_od4ux"), ExtResource("58_xhfw6"), ExtResource("59_xhfw6"), ExtResource("60_1epgm"), ExtResource("61_152kg"), ExtResource("62_r4e17")])
+
+[node name="LightingFX" type="CanvasLayer" parent="." unique_id=70136127]
+
+[node name="LightingQuad" type="ColorRect" parent="LightingFX" unique_id=838578018]
+material = SubResource("ShaderMaterial_screen")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1538218196]
+layer = 2
+
+[node name="HpLabel" type="Label" parent="HUD" unique_id=1912837481]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -104.0
+offset_right = 64.0
+offset_bottom = -84.0
+theme_override_colors/font_color = Color(0.55, 1, 0.7, 1)
+theme_override_font_sizes/font_size = 15
+text = "HP"
+
+[node name="HpBar" type="ProgressBar" parent="HUD" unique_id=1912837482]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 72.0
+offset_top = -102.0
+offset_right = 430.0
+offset_bottom = -84.0
+mouse_filter = 2
+value = 100.0
+show_percentage = false
+
+[node name="DashBarLabel" type="Label" parent="HUD" unique_id=1912837483]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -78.0
+offset_right = 90.0
+offset_bottom = -58.0
+theme_override_colors/font_color = Color(0.65, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 15
+text = "Dash"
+
+[node name="DashBar" type="ProgressBar" parent="HUD" unique_id=1912837484]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 96.0
+offset_top = -76.0
+offset_right = 430.0
+offset_bottom = -58.0
+mouse_filter = 2
+max_value = 1.0
+value = 1.0
+show_percentage = false
+
+[node name="NovaBarLabel" type="Label" parent="HUD" unique_id=1912837485]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -52.0
+offset_right = 96.0
+offset_bottom = -32.0
+theme_override_colors/font_color = Color(1, 0.85, 0.5, 1)
+theme_override_font_sizes/font_size = 15
+text = "Nova"
+
+[node name="NovaBar" type="ProgressBar" parent="HUD" unique_id=1912837486]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 104.0
+offset_top = -50.0
+offset_right = 430.0
+offset_bottom = -32.0
+mouse_filter = 2
+max_value = 1.0
+value = 1.0
+show_percentage = false
+
+[node name="ExpProgressBar" type="ProgressBar" parent="HUD" unique_id=1154506267]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 14.0
+theme_override_styles/background = SubResource("StyleBoxFlat_t5ykj")
+theme_override_styles/fill = SubResource("StyleBoxFlat_e755i")
+max_value = 5.0
+show_percentage = false
+
+[node name="LevelLabel" type="Label" parent="HUD" unique_id=2095290765]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -110.0
+offset_top = 16.0
+offset_right = -12.0
+offset_bottom = 38.0
+theme_override_colors/font_color = Color(0.4, 1, 0.8, 1)
+theme_override_font_sizes/font_size = 18
+text = "LV 1"
+horizontal_alignment = 2
+
+[node name="TimerLabel" type="Label" parent="HUD" unique_id=226816293]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -170.0
+offset_top = 42.0
+offset_right = -12.0
+offset_bottom = 64.0
+text = "00:00"
+horizontal_alignment = 2
+
+[node name="KillLabel" type="Label" parent="HUD" unique_id=1002295799]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -170.0
+offset_top = 66.0
+offset_right = -12.0
+offset_bottom = 88.0
+text = "Kill: 0"
+horizontal_alignment = 2
+
+[node name="LevelUpUI" parent="." unique_id=511243280 instance=ExtResource("60_kf5aa")]
+
+[node name="PauseMenu" parent="." unique_id=1242831234 instance=ExtResource("66_r4e17")]
+
+[node name="GameOverUI" parent="." unique_id=1102498881 instance=ExtResource("67_y57op")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=602050007]
+environment = SubResource("Environment_152kg")

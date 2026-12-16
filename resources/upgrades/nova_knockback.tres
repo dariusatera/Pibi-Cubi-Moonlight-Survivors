@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://bd4yhg35ats4w"]
+
+[ext_resource type="Script" uid="uid://dhh731whndgrp" path="res://scripts/upgrade_data.gd" id="1_mywqy"]
+
+[resource]
+script = ExtResource("1_mywqy")
+id = "nova_knockback"
+display_name = "Dentuman Nova +30%"
+description = "Knockback Nova Burst +30%. Maks 2 stack."
+target_skill_id = "nova_burst"
+stat_name = &"knockback"
+draft_group = &"nova_direction"
+value = 1.3
+max_stacks = 3
+max_stacks = 2

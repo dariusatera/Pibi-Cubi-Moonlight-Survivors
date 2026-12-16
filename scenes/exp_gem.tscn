@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c1p1aclgjcfo3"]
+
+[ext_resource type="Script" uid="uid://bbyky7gferkkb" path="res://scripts/exp_gem.gd" id="1_gfcje"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_espnq"]
+
+[node name="ExpGem" type="Area2D" unique_id=602879204]
+monitoring = false
+monitorable = false
+script = ExtResource("1_gfcje")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=985312841]
+shape = SubResource("CircleShape2D_espnq")

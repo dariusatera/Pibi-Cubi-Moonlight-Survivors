@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://4x4xh5jroj5r"]
+
+[ext_resource type="Script" uid="uid://dhh731whndgrp" path="res://scripts/upgrade_data.gd" id="1_peh6d"]
+
+[resource]
+script = ExtResource("1_peh6d")
+id = "spark_volley_up"
+display_name = "Spark Volley Lv Berikutnya"
+description = "Naikkan Spark Volley 1 level: +1 peluru, +damage, cooldown makin singkat."
+target_skill_id = "spark_volley"
+is_skill_level_up = true

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://pi4f1rry288g"]
+
+[ext_resource type="Script" uid="uid://htf260mmdv2e" path="res://scripts/skills/skill_data.gd" id="1_qwttv"]
+
+[resource]
+script = ExtResource("1_qwttv")
+trigger_mode = 1
+id = "chibi_drone"
+skill_name = "Chibi Drone"
+description = "Drone orbit yang menembak musuh terdekat otomatis. base_damage per tembakan."
+base_damage = 4.0
+tags = Array[String](["Auto", "Projectile", "Summon"])

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" uid="uid://dhh731whndgrp" path="res://scripts/upgrade_data.gd" id="1novagrav"]
+
+[resource]
+script = ExtResource("1novagrav")
+id = "nova_gravitic"
+display_name = "Gravitic Nova"
+description = "Dentuman MENARIK musuh ke arah player alih-alih mendorongnya. Eksklusif dengan Nova Knockback."
+target_skill_id = "nova_burst"
+stat_name = &"nova_pull"
+operation = 1
+value = 1.0
+max_stacks = 1
+draft_group = &"nova_direction"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" uid="uid://dhh731whndgrp" path="res://scripts/upgrade_data.gd" id="1photondist"]
+
+[resource]
+script = ExtResource("1photondist")
+id = "photon_distance_up"
+display_name = "Photon Boomerang +60 Jarak"
+description = "Cakram terbang 60px lebih jauh sebelum pulang."
+target_skill_id = "photon_boomerang"
+stat_name = &"max_distance"
+operation = 1
+value = 60.0
+max_stacks = 3

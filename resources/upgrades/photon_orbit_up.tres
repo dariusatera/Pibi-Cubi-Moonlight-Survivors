@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" uid="uid://dhh731whndgrp" path="res://scripts/upgrade_data.gd" id="1photonorbit"]
+
+[resource]
+script = ExtResource("1photonorbit")
+id = "photon_orbit_up"
+display_name = "Photon Orbit Blade"
+description = "Di ujung jarak, cakram mengorbit mengelilingi player sekali penuh sebelum pulang."
+target_skill_id = "photon_boomerang"
+stat_name = &"orbit_blade"
+operation = 1
+value = 1.0
+max_stacks = 1

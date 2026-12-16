@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" uid="uid://dhh731whndgrp" path="res://scripts/upgrade_data.gd" id="1_sparkproj"]
+
+[resource]
+script = ExtResource("1_sparkproj")
+id = "spark_projectile_up"
+display_name = "Spark Volley +1 Peluru"
+description = "Satu peluru ekstra pada setiap tembakan Spark Volley."
+target_skill_id = "spark_volley"
+stat_name = &"projectile_count"
+operation = 1
+value = 1.0
+max_stacks = 2

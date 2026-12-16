@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://bk6oy6765px8w"]
+
+[ext_resource type="Script" uid="uid://dhh731whndgrp" path="res://scripts/upgrade_data.gd" id="1_8xmv1"]
+
+[resource]
+script = ExtResource("1_8xmv1")
+id = "heal"
+display_name = "Sembuh +30 HP"
+description = "Pulihkan 30 HP sekarang juga."
+stat_name = &"heal"
+operation = 1
+value = 30.0

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://tm71d6wufwwn"]
+
+[ext_resource type="Script" uid="uid://dhh731whndgrp" path="res://scripts/upgrade_data.gd" id="1_1cp5w"]
+
+[resource]
+script = ExtResource("1_1cp5w")
+id = "static_field_skill"
+display_name = "Static Aura [BARU!]"
+description = "Buka Static Aura: lingkaran listrik memberi damage + slow di sekitar player."
+target_skill_id = "static_field"
+skill_unlock = true

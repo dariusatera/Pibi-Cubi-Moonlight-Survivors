@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" uid="uid://dhh731whndgrp" path="res://scripts/upgrade_data.gd" id="1_smitrad"]
+
+[resource]
+script = ExtResource("1_smitrad")
+id = "sky_smite_radius_up"
+display_name = "Sky Smite +20% Radius"
+description = "Area ledakan meteor 20% lebih luas."
+target_skill_id = "sky_smite"
+stat_name = &"radius"
+value = 1.2
+max_stacks = 3

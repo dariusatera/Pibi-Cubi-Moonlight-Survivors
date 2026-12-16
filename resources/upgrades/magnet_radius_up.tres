@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://cce4xp7ux150n"]
+
+[ext_resource type="Script" uid="uid://dhh731whndgrp" path="res://scripts/upgrade_data.gd" id="1_10wjy"]
+
+[resource]
+script = ExtResource("1_10wjy")
+id = "magnet_radius_up"
+display_name = "Magnet EXP +25%"
+description = "Radius magnet permata EXP membesar 25%."
+target_skill_id = "magnet"
+stat_name = &"magnet_radius"
+value = 1.25
+max_stacks = 3

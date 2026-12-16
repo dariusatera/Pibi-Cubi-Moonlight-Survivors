@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" uid="uid://dhh731whndgrp" path="res://scripts/upgrade_data.gd" id="1dashtrail"]
+
+[resource]
+script = ExtResource("1dashtrail")
+id = "dash_trail_up"
+display_name = "Trail Shockwave"
+description = "Ledakan dash menyebar sepanjang jalur dash (80% damage, lebih luas menyapu jalur)."
+target_skill_id = "dash_shockwave"
+stat_name = &"dash_trail"
+operation = 1
+value = 1.0
+max_stacks = 1

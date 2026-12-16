@@ -1,0 +1,501 @@
+[gd_scene format=3 uid="uid://151npcw00v0f"]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/spritesheets/processed/idle_e.png" id="2_idle_e"]
+[ext_resource type="Texture2D" path="res://assets/spritesheets/processed/idle_n.png" id="2_idle_n"]
+[ext_resource type="Texture2D" path="res://assets/spritesheets/processed/idle_ne.png" id="2_idle_ne"]
+[ext_resource type="Texture2D" path="res://assets/spritesheets/processed/idle_nw.png" id="2_idle_nw"]
+[ext_resource type="Texture2D" path="res://assets/spritesheets/processed/idle_s.png" id="2_idle_s"]
+[ext_resource type="Texture2D" path="res://assets/spritesheets/processed/idle_se.png" id="2_idle_se"]
+[ext_resource type="Texture2D" path="res://assets/spritesheets/processed/idle_sw.png" id="2_idle_sw"]
+[ext_resource type="Texture2D" path="res://assets/spritesheets/processed/idle_w.png" id="2_idle_w"]
+[ext_resource type="Texture2D" path="res://assets/spritesheets/processed/walk_e.png" id="3_walk_e"]
+[ext_resource type="Texture2D" path="res://assets/spritesheets/processed/walk_n.png" id="3_walk_n"]
+[ext_resource type="Texture2D" path="res://assets/spritesheets/processed/walk_ne.png" id="3_walk_ne"]
+[ext_resource type="Texture2D" path="res://assets/spritesheets/processed/walk_nw.png" id="3_walk_nw"]
+[ext_resource type="Texture2D" path="res://assets/spritesheets/processed/walk_s.png" id="3_walk_s"]
+[ext_resource type="Texture2D" path="res://assets/spritesheets/processed/walk_se.png" id="3_walk_se"]
+[ext_resource type="Texture2D" path="res://assets/spritesheets/processed/walk_sw.png" id="3_walk_sw"]
+[ext_resource type="Texture2D" path="res://assets/spritesheets/processed/walk_w.png" id="3_walk_w"]
+[ext_resource type="Shader" path="res://shaders/character_lighting.gdshader" id="4_character_shader"]
+[ext_resource type="PackedScene" path="res://scenes/beam.tscn" id="5_beam"]
+[ext_resource type="AudioStream" path="res://assets/audio/voice/voice_dash.wav" id="9_voice_dash"]
+[ext_resource type="AudioStream" path="res://assets/audio/voice/voice_dash_2.wav" id="9_voice_dash_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/voice/voice_nova.wav" id="10_voice_nova"]
+[ext_resource type="AudioStream" path="res://assets/audio/voice/voice_hurt.wav" id="11_voice_hurt"]
+[ext_resource type="AudioStream" path="res://assets/audio/voice/voice_hurt_2.wav" id="11_voice_hurt_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/voice/voice_death.wav" id="12_voice_death"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/dash_whoosh.ogg" id="13_dash_sfx"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/nova_boom.ogg" id="14_nova_sfx"]
+[ext_resource type="Script" path="res://scripts/skills/skill_manager.gd" id="23_wqfne"]
+[ext_resource type="Resource" path="res://resources/skills/beam_plasma.tres" id="25_wnwbv"]
+[ext_resource type="Script" path="res://scripts/skills/nova_burst.gd" id="26_gl8cc"]
+[ext_resource type="Resource" path="res://resources/skills/nova_burst.tres" id="27_487ah"]
+[ext_resource type="Script" path="res://scripts/skills/spark_volley.gd" id="31_cs1tg"]
+[ext_resource type="Resource" path="res://resources/skills/spark_volley.tres" id="32_2dvfe"]
+[ext_resource type="Script" path="res://scripts/skills/chibi_drone.gd" id="33_giy8y"]
+[ext_resource type="Resource" path="res://resources/skills/chibi_drone.tres" id="34_fdfoy"]
+[ext_resource type="Script" path="res://scripts/skills/photon_boomerang.gd" id="35_hhpqf"]
+[ext_resource type="Resource" path="res://resources/skills/photon_boomerang.tres" id="36_g5jhy"]
+[ext_resource type="Script" path="res://scripts/skills/static_field.gd" id="37_holxr"]
+[ext_resource type="Resource" path="res://resources/skills/static_field.tres" id="38_mx1m4"]
+[ext_resource type="Script" path="res://scripts/skills/dash_shockwave.gd" id="39_4gjji"]
+[ext_resource type="Resource" path="res://resources/skills/dash_shockwave.tres" id="40_u2ulf"]
+[ext_resource type="Script" path="res://scripts/experience_manager.gd" id="41_2dvfe"]
+[ext_resource type="Script" path="res://scripts/skills/sky_smite.gd" id="41_fdfoy"]
+[ext_resource type="Resource" path="res://resources/skills/sky_smite.tres" id="42_hhpqf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape_feet"]
+size = Vector2(36, 14)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_character"]
+shader = ExtResource("4_character_shader")
+shader_parameter/top_brightness = 0.1
+shader_parameter/bottom_shade = 0.12
+shader_parameter/rim_strength = 0.35
+shader_parameter/light_dir = Vector2(0, -1)
+shader_parameter/warm_top = Vector3(1.09, 1.03, 0.89)
+shader_parameter/cool_bottom = Vector3(0.96, 0.99, 1.04)
+shader_parameter/rim_color = Vector3(1, 0.88, 0.55)
+shader_parameter/night_strength = 1.0
+shader_parameter/night_top_brightness = 0.0
+shader_parameter/night_bottom_shade = 0.12
+shader_parameter/night_top = Vector3(0.92, 0.86, 0.72)
+shader_parameter/night_bottom = Vector3(0.9, 0.88, 0.8)
+shader_parameter/moon_rim_color = Vector3(0.65, 0.78, 1)
+shader_parameter/night_rim_strength = 0.4
+shader_parameter/moon_light_dir = Vector2(-0.55, -0.835)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_e_0"]
+atlas = ExtResource("3_walk_e")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_e_1"]
+atlas = ExtResource("3_walk_e")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_e_2"]
+atlas = ExtResource("3_walk_e")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_e_3"]
+atlas = ExtResource("3_walk_e")
+region = Rect2(768, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_n_0"]
+atlas = ExtResource("3_walk_n")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_n_1"]
+atlas = ExtResource("3_walk_n")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_n_2"]
+atlas = ExtResource("3_walk_n")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_n_3"]
+atlas = ExtResource("3_walk_n")
+region = Rect2(768, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_ne_0"]
+atlas = ExtResource("3_walk_ne")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_ne_1"]
+atlas = ExtResource("3_walk_ne")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_ne_2"]
+atlas = ExtResource("3_walk_ne")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_ne_3"]
+atlas = ExtResource("3_walk_ne")
+region = Rect2(768, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_nw_0"]
+atlas = ExtResource("3_walk_nw")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_nw_1"]
+atlas = ExtResource("3_walk_nw")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_nw_2"]
+atlas = ExtResource("3_walk_nw")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_nw_3"]
+atlas = ExtResource("3_walk_nw")
+region = Rect2(768, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_s_0"]
+atlas = ExtResource("3_walk_s")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_s_1"]
+atlas = ExtResource("3_walk_s")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_s_2"]
+atlas = ExtResource("3_walk_s")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_s_3"]
+atlas = ExtResource("3_walk_s")
+region = Rect2(768, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_se_0"]
+atlas = ExtResource("3_walk_se")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_se_1"]
+atlas = ExtResource("3_walk_se")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_se_2"]
+atlas = ExtResource("3_walk_se")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_se_3"]
+atlas = ExtResource("3_walk_se")
+region = Rect2(768, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_sw_0"]
+atlas = ExtResource("3_walk_sw")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_sw_1"]
+atlas = ExtResource("3_walk_sw")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_sw_2"]
+atlas = ExtResource("3_walk_sw")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_sw_3"]
+atlas = ExtResource("3_walk_sw")
+region = Rect2(768, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_w_0"]
+atlas = ExtResource("3_walk_w")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_w_1"]
+atlas = ExtResource("3_walk_w")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_w_2"]
+atlas = ExtResource("3_walk_w")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_w_3"]
+atlas = ExtResource("3_walk_w")
+region = Rect2(768, 0, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_player"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_idle_e")
+}],
+"loop": 1,
+"name": &"idle_e",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_idle_n")
+}],
+"loop": 1,
+"name": &"idle_n",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_idle_ne")
+}],
+"loop": 1,
+"name": &"idle_ne",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_idle_nw")
+}],
+"loop": 1,
+"name": &"idle_nw",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_idle_s")
+}],
+"loop": 1,
+"name": &"idle_s",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_idle_se")
+}],
+"loop": 1,
+"name": &"idle_se",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_idle_sw")
+}],
+"loop": 1,
+"name": &"idle_sw",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_idle_w")
+}],
+"loop": 1,
+"name": &"idle_w",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_e_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_e_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_e_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_e_3")
+}],
+"loop": 1,
+"name": &"walk_e",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_n_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_n_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_n_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_n_3")
+}],
+"loop": 1,
+"name": &"walk_n",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_ne_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_ne_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_ne_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_ne_3")
+}],
+"loop": 1,
+"name": &"walk_ne",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_nw_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_nw_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_nw_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_nw_3")
+}],
+"loop": 1,
+"name": &"walk_nw",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_s_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_s_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_s_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_s_3")
+}],
+"loop": 1,
+"name": &"walk_s",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_se_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_se_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_se_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_se_3")
+}],
+"loop": 1,
+"name": &"walk_se",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_sw_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_sw_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_sw_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_sw_3")
+}],
+"loop": 1,
+"name": &"walk_sw",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_w_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_w_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_w_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_w_3")
+}],
+"loop": 1,
+"name": &"walk_w",
+"speed": 8.0
+}]
+
+[node name="Player" type="CharacterBody2D" unique_id=1153775507]
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1185868513]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape_feet")
+
+[node name="Shadow" type="Polygon2D" parent="." unique_id=1979142227]
+z_index = -1
+position = Vector2(0, 3)
+color = Color(0, 0, 0, 0.25)
+polygon = PackedVector2Array(26, 0, 24.73, 2.78, 21.03, 5.29, 15.28, 7.28, 8.03, 8.56, 0, 9, -8.03, 8.56, -15.28, 7.28, -21.03, 5.29, -24.73, 2.78, -26, 0, -24.73, -2.78, -21.03, -5.29, -15.28, -7.28, -8.03, -8.56, 0, -9, 8.03, -8.56, 15.28, -7.28, 21.03, -5.29, 24.73, -2.78)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=60394820]
+material = SubResource("ShaderMaterial_character")
+position = Vector2(0, -42.7)
+scale = Vector2(0.35, 0.35)
+sprite_frames = SubResource("SpriteFrames_player")
+animation = &"idle_s"
+
+[node name="VoiceDash" type="AudioStreamPlayer" parent="." unique_id=817987264]
+stream = ExtResource("9_voice_dash")
+volume_db = -5.0
+
+[node name="VoiceDash2" type="AudioStreamPlayer" parent="." unique_id=1525362135]
+stream = ExtResource("9_voice_dash_2")
+volume_db = -5.0
+
+[node name="VoiceHurt" type="AudioStreamPlayer" parent="." unique_id=1028085211]
+stream = ExtResource("11_voice_hurt")
+volume_db = -5.0
+
+[node name="VoiceHurt2" type="AudioStreamPlayer" parent="." unique_id=255404037]
+stream = ExtResource("11_voice_hurt_2")
+volume_db = -5.0
+
+[node name="VoiceDeath" type="AudioStreamPlayer" parent="." unique_id=966516578]
+stream = ExtResource("12_voice_death")
+volume_db = -5.0
+
+[node name="DashSfx" type="AudioStreamPlayer" parent="." unique_id=1346868124]
+stream = ExtResource("13_dash_sfx")
+volume_db = -6.0
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2099868428]
+position = Vector2(0, -36)
+limit_left = -1152
+limit_top = -896
+limit_right = 1152
+limit_bottom = 896
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+
+[node name="SkillManager" type="Node2D" parent="." unique_id=1401449880]
+script = ExtResource("23_wqfne")
+
+[node name="BeamPlasma" parent="SkillManager" unique_id=1659322480 instance=ExtResource("5_beam")]
+position = Vector2(0, -38)
+data = ExtResource("25_wnwbv")
+
+[node name="NovaBurst" type="Node2D" parent="SkillManager" unique_id=2087928660]
+script = ExtResource("26_gl8cc")
+data = ExtResource("27_487ah")
+
+[node name="VoiceNova" type="AudioStreamPlayer" parent="SkillManager/NovaBurst" unique_id=1200792266]
+stream = ExtResource("10_voice_nova")
+volume_db = -5.0
+
+[node name="NovaSfx" type="AudioStreamPlayer" parent="SkillManager/NovaBurst" unique_id=612652786]
+stream = ExtResource("14_nova_sfx")
+volume_db = -5.0
+
+[node name="NovaBass" type="AudioStreamPlayer" parent="SkillManager/NovaBurst" unique_id=498755286]
+volume_db = -9.0
+max_polyphony = 4
+
+[node name="SparkVolley" type="Node2D" parent="SkillManager" unique_id=2049794763]
+script = ExtResource("31_cs1tg")
+data = ExtResource("32_2dvfe")
+
+[node name="ChibiDrone" type="Node2D" parent="SkillManager" unique_id=1594732170]
+script = ExtResource("33_giy8y")
+data = ExtResource("34_fdfoy")
+
+[node name="PhotonBoomerang" type="Node2D" parent="SkillManager" unique_id=438236543]
+script = ExtResource("35_hhpqf")
+data = ExtResource("36_g5jhy")
+
+[node name="StaticField" type="Node2D" parent="SkillManager" unique_id=1228242020]
+script = ExtResource("37_holxr")
+data = ExtResource("38_mx1m4")
+
+[node name="DashShockwave" type="Node2D" parent="SkillManager" unique_id=1693043591]
+script = ExtResource("39_4gjji")
+data = ExtResource("40_u2ulf")
+
+[node name="SkySmite" type="Node2D" parent="SkillManager" unique_id=338334980]
+script = ExtResource("41_fdfoy")
+data = ExtResource("42_hhpqf")
+
+[node name="ExperienceManager" type="Node" parent="." unique_id=1452002454]
+script = ExtResource("41_2dvfe")

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" uid="uid://dhh731whndgrp" path="res://scripts/upgrade_data.gd" id="1photondmg"]
+
+[resource]
+script = ExtResource("1photondmg")
+id = "photon_damage_up"
+display_name = "Photon Boomerang +20% Damage"
+description = "Cakram photon 20% lebih sakit."
+target_skill_id = "photon_boomerang"
+stat_name = &"damage"
+value = 1.2
+max_stacks = 3

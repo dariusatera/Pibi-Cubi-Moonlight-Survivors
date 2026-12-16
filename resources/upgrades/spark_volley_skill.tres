@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://clb333mitksqt"]
+
+[ext_resource type="Script" uid="uid://dhh731whndgrp" path="res://scripts/upgrade_data.gd" id="1_y8vkj"]
+
+[resource]
+script = ExtResource("1_y8vkj")
+id = "spark_volley_skill"
+display_name = "Spark Volley [BARU!]"
+description = "Buka skill otomatis Spark Volley: kipas peluru ke musuh terdekat tiap 0,9 dtk."
+target_skill_id = "spark_volley"
+skill_unlock = true

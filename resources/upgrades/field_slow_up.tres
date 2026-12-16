@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" uid="uid://dhh731whndgrp" path="res://scripts/upgrade_data.gd" id="1_fieldslow"]
+
+[resource]
+script = ExtResource("1_fieldslow")
+id = "field_slow_up"
+display_name = "Static Field Slow Lebih Kuat"
+description = "Musuh di dalam aura 10% lebih lambat."
+target_skill_id = "static_field"
+stat_name = &"slow_factor"
+value = 0.9
+max_stacks = 3

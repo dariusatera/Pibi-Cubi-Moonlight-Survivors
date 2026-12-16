@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dw1b31vef737m"]
+
+[ext_resource type="Script" uid="uid://bw4h7105n2t63" path="res://addons/maneki_vfx/tools/assets.gd" id="1"]
+
+[node name="Assets" type="Node" unique_id=765198975]
+script = ExtResource("1")

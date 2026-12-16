@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bwhqbouehamju"]
+
+[ext_resource type="Script" path="res://scripts/pause_menu.gd" id="1_n87rw"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=578946010]
+process_mode = 3
+layer = 11
+visible = false
+script = ExtResource("1_n87rw")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=1777926483]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=62485791]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Center" unique_id=1912837466]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MenuVBox" type="VBoxContainer" parent="Center/Panel" unique_id=1001017220]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TitleLabel" type="Label" parent="Center/Panel/MenuVBox" unique_id=1797543157]
+layout_mode = 2
+text = "JEDA"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Center/Panel/MenuVBox" unique_id=1259350669]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+text = "Lanjut"
+
+[node name="RestartButton" type="Button" parent="Center/Panel/MenuVBox" unique_id=893454949]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+text = "Ulangi"
+
+[node name="MenuButton" type="Button" parent="Center/Panel/MenuVBox" unique_id=180965591]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+text = "Menu Utama"

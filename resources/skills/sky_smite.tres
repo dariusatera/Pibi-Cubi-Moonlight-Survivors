@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://gdl5jth4vcq1"]
+
+[ext_resource type="Script" uid="uid://htf260mmdv2e" path="res://scripts/skills/skill_data.gd" id="1_5ovg4"]
+
+[resource]
+script = ExtResource("1_5ovg4")
+trigger_mode = 1
+id = "sky_smite"
+skill_name = "Sky Smite"
+description = "Skill otomatis (AUTO_COOLDOWN, eksklusif draft): meteor AoE ke musuh terdekat tiap 3,2 dtk."
+cooldown = 3.2
+base_damage = 14.0
+tags = Array[String](["AoE", "Auto"])

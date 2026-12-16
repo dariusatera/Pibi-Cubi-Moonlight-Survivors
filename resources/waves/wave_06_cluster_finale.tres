@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WaveEntry" format=3 uid="uid://dptjn48wu72va"]
+
+[ext_resource type="PackedScene" uid="uid://bo7h7scqs3tty" path="res://scenes/enemy_swarmer.tscn" id="1_bmut0"]
+[ext_resource type="Script" uid="uid://cuhkbi5b8oal" path="res://scripts/wave_entry.gd" id="2_rinw1"]
+
+[resource]
+script = ExtResource("2_rinw1")
+start_time = 150.0
+end_time = 180.0
+enemy_scene = ExtResource("1_bmut0")
+spawn_interval = 5.0
+batch_count = 10
+pattern = 1

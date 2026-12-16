@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://nyde62tsh1yu"]
+
+[ext_resource type="Script" uid="uid://dhh731whndgrp" path="res://scripts/upgrade_data.gd" id="1_hraqo"]
+
+[resource]
+script = ExtResource("1_hraqo")
+id = "spark_damage_up"
+display_name = "Spark Volley +20% Damage"
+description = "Damage setiap peluru Spark Volley meningkat 20%."
+target_skill_id = "spark_volley"
+value = 1.2
+max_stacks = 3

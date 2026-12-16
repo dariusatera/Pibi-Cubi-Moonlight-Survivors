@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" uid="uid://dhh731whndgrp" path="res://scripts/upgrade_data.gd" id="1photonret"]
+
+[resource]
+script = ExtResource("1photonret")
+id = "photon_return_up"
+display_name = "Photon Boomerang Pulang Lebih Cepat"
+description = "Kecepatan pulang cakram +80."
+target_skill_id = "photon_boomerang"
+stat_name = &"return_speed"
+operation = 1
+value = 80.0
+max_stacks = 2

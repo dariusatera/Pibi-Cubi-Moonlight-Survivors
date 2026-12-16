@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" uid="uid://dhh731whndgrp" path="res://scripts/upgrade_data.gd" id="1sparkhoming"]
+
+[resource]
+script = ExtResource("1sparkhoming")
+id = "spark_homing_up"
+display_name = "Spark Homing"
+description = "Peluru Spark Volley membelok mengejar musuh terdekat. Eksklusif dengan Piercing."
+target_skill_id = "spark_volley"
+stat_name = &"homing_turn"
+operation = 1
+value = 2.4
+max_stacks = 1
+draft_group = &"spark_type"

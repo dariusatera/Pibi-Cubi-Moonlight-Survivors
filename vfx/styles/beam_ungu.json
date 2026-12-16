@@ -1,0 +1,10 @@
+{
+  "name": "beam_ungu",
+  "summary": "Beam plasma tint kartu ungu: palette spec diganti warna kartu yang dipekatkan + emission_scale 1.0 agar kilau setara beam normal (hue dijaga dari palette yang dipekatkan). Core tetap putih dari spec per tier.",
+  "emission_scale": 1.0,
+  "palette": {
+    "primary": "#8552cc",
+    "secondary": "#4b2e73",
+    "accent": "#c194ff"
+  }
+}

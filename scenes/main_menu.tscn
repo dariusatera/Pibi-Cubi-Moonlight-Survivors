@@ -1,0 +1,25 @@
+[gd_scene load_steps=8 format=3 uid="uid://bbwtm0kwhborr"]
+
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_l6cm7"]
+[ext_resource type="Texture2D" path="res://assets/ui/background-menu.jpg" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/ui/panel-menu.png" id="3_panel"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn-mulai.png" id="4_play"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn-pengaturan.png" id="5_settings"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn-keluar.png" id="6_exit"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/bs-menu-extended.mp3" id="7_music"]
+
+[node name="MainMenu" type="Control" unique_id=1524791720]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l6cm7")
+background_texture = ExtResource("2_bg")
+game_scene_path = "res://scenes/main.tscn"
+panel_texture = ExtResource("3_panel")
+btn_play_texture = ExtResource("4_play")
+btn_settings_texture = ExtResource("5_settings")
+btn_exit_texture = ExtResource("6_exit")
+menu_music = ExtResource("7_music")

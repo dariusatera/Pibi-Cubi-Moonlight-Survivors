@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://j6ubfi3rkk4p"]
+
+[ext_resource type="Script" uid="uid://dhh731whndgrp" path="res://scripts/upgrade_data.gd" id="1_aqvbp"]
+
+[resource]
+script = ExtResource("1_aqvbp")
+id = "static_field_up"
+display_name = "Static Aura Lv Berikutnya"
+description = "Naikkan Static Aura 1 level: radius & damage lebih besar, slow lebih kuat."
+target_skill_id = "static_field"
+is_skill_level_up = true

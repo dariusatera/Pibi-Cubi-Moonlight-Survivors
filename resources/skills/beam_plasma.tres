@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://oj2tdk2uy5mf"]
+
+[ext_resource type="Script" uid="uid://htf260mmdv2e" path="res://scripts/skills/skill_data.gd" id="1_70i2g"]
+
+[resource]
+script = ExtResource("1_70i2g")
+id = "beam_plasma"
+skill_name = "Beam Plasma"
+description = "Beam plasma charge: tahan untuk charging, lepas untuk menembak. base_damage = DPS saat charge penuh."
+base_damage = 55.0
+tags = Array[String](["Beam"])

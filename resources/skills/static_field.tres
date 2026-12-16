@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://bbcygusqssdvn"]
+
+[ext_resource type="Script" uid="uid://htf260mmdv2e" path="res://scripts/skills/skill_data.gd" id="1_r35ea"]
+
+[resource]
+script = ExtResource("1_r35ea")
+trigger_mode = 1
+id = "static_field"
+skill_name = "Static Aura"
+description = "Aura listrik: damage kecil + slow tiap cooldown (0,4 dtk). base_damage per tick."
+cooldown = 0.4
+base_damage = 1.0
+tags = Array[String](["AoE", "Aura"])

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3]
+
+[ext_resource type="Script" uid="uid://dhh731whndgrp" path="res://scripts/upgrade_data.gd" id="1sparknapalm"]
+
+[resource]
+script = ExtResource("1sparknapalm")
+id = "spark_napalm_up"
+display_name = "Spark Napalm"
+description = "Peluru membakar musuh: 40% damage per detik selama 3 dtk. Eksklusif dengan Piercing/Homing."
+target_skill_id = "spark_volley"
+stat_name = &"napalm"
+operation = 1
+value = 1.0
+max_stacks = 1
+draft_group = &"spark_type"
